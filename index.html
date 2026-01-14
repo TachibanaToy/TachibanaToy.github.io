@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>橘刀生のホームページ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="main-header">
+        <h1>橘 刀生 (Toi Tachibana)</h1>
+    </div>
+    <div class="tabs">
+        <button class="tab-button active" onclick="showContent('home',this)">ホーム</button>
+        <button class="tab-button" onclick="showContent('history',this)">略歴</button>
+        <button class="tab-button" onclick="showContent('publications',this)">出版物</button>
+        <button class="tab-button" onclick="showContent('presentations',this)">発表</button>
+    </div>
+
+    <div id="home" style="display: block;">
+        <h2 style="text-align: left;">プロフィール</h2>
+        <ul style="list-style: none; text-align: left; line-height: 2;">
+            <li>名前: 橘 刀生 (たちばな とうい)</li>
+            <li>年齢: 24歳 (D1)</li>
+            <li>住所: &#x3012;606-8502 京都市左京区北白川追分町</li>
+            <li>所属: 京都大学 理学研究科 物理学・宇宙物理学専攻 物理学第二教室 原子核理論研究室</li>
+            <li>e-mail: tachibana_at_ruby.scphys.kyoto-u.ac.jp (_at_ -> @)</li>
+        </ul>
+
+        <h2 style="text-align: left;">ノート</h2>
+        <ul style="list-style: none; text-align: left; line-height: 2;">
+        以下のノートは私個人に向けた備忘録として書いたものであり、教材としての使用を意図したものではありません。
+        内容の正確性を保証するものでもありません。もしもお読みいただいた方の中で本ノートに誤字・脱字・衍字や
+        内容の誤りを見つけられた方は、プロフィールに記載のメールアドレスまでご連絡いただけると幸いです。
+        <li><a href="study_note/RHF/RHF.pdf" target="_blank" rel="noopener noreferrer">
+            相対論的Hartree-Fock法に関するあれこれ
+        </a></li>
+        </ul>
+    </div>
+
+    <div id="history" style="display: none;">
+        <h2 style="text-align: left;">略歴</h2>
+        <ul style="list-style: none; text-align: left; line-height: 2;">
+            <li>2019年3月 大阪府立北野高等学校 卒業</li>
+            <li>2019年4月-2023年3月 京都大学理学部</li>
+            <li>2023年4月-2025年3月 京都大学大学院理学研究科 物理学・宇宙物理学専攻修士課程</li>
+            <li>2025年4月- 京都大学大学院理学研究科 物理学・宇宙物理学専攻博士課程</li>
+        </ul>
+    </div>
+
+    <div id="publications" style="display: none;">
+        <h2 style="text-align: left;">プレプリント</h2>
+        <ol style="text-align: left; line-height: 2;">
+            <li> “Equation of state of Spin-polarized Matter in the relativistic Hartree-Fock method”,
+                T. Tachibana, K. Hagino, K. Yoshida and Q. Zhao, 
+                <a href="https://arxiv.org/pdf/2507.13597" target="_blank" rel="noopener noreferrer">
+                arXiv:2507.13597</a></li>
+        </ol>
+
+        <h2 style="text-align: left;">主著論文</h2>
+        <ol style="text-align: left; line-height: 2;">
+            <li> “Equation of state of Spin-polarized Matter in the relativistic Hartree-Fock method”,
+                T. Tachibana, K. Hagino, K. Yoshida and Q. Zhao, Phys. Rev. C 112, 065806 (2025).
+            </li>
+        </ol>
+    </div>
+
+    <div id="presentations" style="display: none;">
+        <h2 style="text-align: left;">受賞</h2>
+        <ol style="text-align: left; line-height: 2;">
+            <li>第80回年次大会(2025年) 日本物理学会学生優秀発表賞</li>
+        </ol>
+
+        <h2 style="text-align: left;">国際会議・シンポジウム</h2>
+        <ol style="text-align: left; line-height: 2;">
+            <li>(口頭、査読なし) Toi Tachibana, Kouichi Hagino and Kenichi Yoshida,
+                “Equation of state of Spin-polarized Matter in Relativistic Mean Field Theory”, 
+                Kyoto-Soongsil Nuclear Physics Joint Workshop, 
+                2024年6月8日, Soongsil University, Seoul</li>
+            <li>(ポスター、査読あり) Toi Tachibana, Kouichi Hagino, Kenichi Yoshida and Qiang Zhao,
+                “Equation of State of Spin-polarized Matter in Relativistic Hartree-Fock Theory”, 
+                PCM2025, 2025年3月5日, 会津大学</li>
+            <li>(口頭、査読なし) Toi Tachibana, Kouichi Hagino, Kenichi Yoshida and Qiang Zhao, 
+                “Equation of state for Spin-polarized Matter in Relativistic Mean Field Theory”, 
+                84th OMEG-SSANP Workshop, 
+                2025年4月19日, Soongsil University, Seoul</li>
+            <li>(口頭、査読あり) Toi Tachibana, Kouichi Hagino, Kenichi Yoshida and Qiang Zhao,
+                “Equation of State for Spin-polarized Matter in Relativistic Hartree-Fock Theory”, 
+                NuSym25, 2025年9月8日, RIKEN 神戸キャンパス</li>
+            <li>(口頭、査読なし) Toi Tachibana, Kouichi Hagino, Kenichi Yoshida and Qiang Zhao,
+                “EOS of Spin-polarized Matter and a Possible New Skin Thickness in High-spin Isomers”, 
+                Workshop on recent developments from QCD to nuclear matter,
+                2025年12月18日, Institute of Physics, Academia Sinica, Taipei</li>
+        </ol>
+
+        <h2 style="text-align: left;">国内会議</h2>
+        <ol style="text-align: left; line-height: 2;">
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, “相対論的平均場近似でのスピン偏極した核物質の状態方程式”,
+                日本物理学会第79回年次大会, 2024年9月17日, 北海道大学</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, 
+                “Equation of State of Spin-polarized Matter in RHF Theory”,
+                第二回「新しいスキンを考える会」, 2024年11月14日, 京都大学</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, 
+                “相対論的ハートリーフォック近似によるスピン偏極した核物質の状態方程式”, 
+                日本物理学会2025年春季大会, 2025年3月20日, オンライン開催</li>
+            <li>(口頭、査読なし) 橘刀生, “高スピンアイソマーにおける新たな'スキン厚'の可能性の検討”,
+                日本物理学会第80回年次大会, 2025年9月18日, 広島大学</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, 
+                “Equation of State for Spin-polarized Matter in Relativistic Hartree-Fock Theory”,
+                Sado2025, 2025年10月4日, 佐渡島</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, 
+                “相対論的Hatree-Fock理論によるスピン偏極核物質の状態方程式の記述”,
+                量子多体系におけるスピン自由度の織り成すダイナミクス, 2025年10月31日, RCNP,
+                大阪大学</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, 
+                “相対論的ハートリーフォック近似によるスピン偏極した核物質の状態方程式”,
+                第10回関西核多体セミナー, 2025年12月3日, 大阪公立大学</li>
+        </ol>
+
+        <h2 style="text-align: left;">夏の学校など</h2>
+        <ol style="text-align: left; line-height: 2;">
+            <li>(口頭、査読なし) 橘刀生, 
+                “Evolution of Nuclear Shells due to the Tensor Force (Review)”,
+                 第69回原子核若手三者夏の学校, 2023年8月18日, 
+                 国立オリンピック記念青少年総合センター, 東京</li>
+            <li>(ポスター、査読なし) 橘刀生, 萩野浩一, “Skyrme EDFのスピン軌道力に対する半古典近似”, 
+                計算機物理春の学校2024, 沖縄県市町村自治館, 2024年3月13日</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, “相対論的平均場近似によるスピン偏極物質のEOSの記述”, 
+                第70回原子核若手三者夏の学校, 2024年8月24日, 国立オリンピック記念青少年総合センター, 東京</li>
+            <li>(口頭、査読なし) 橘刀生, 萩野浩一, 吉田健一, Qiang Zhao, 
+                “高スピンアイソマーにみる新たな'スキン厚'”, 
+                第71回原子核若手三者夏の学校, 2025年8月9日, 国立オリンピック記念青少年総合センター, 東京</li>
+        </ol>
+    </div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+\section{調和振動子基底による波動関数の展開}
+\label{App:HO}
+
+\subsection{Legendre多項式}
+\label{subsec:Legendre}
+
+\subsection{Hermite多項式}
+\label{subsec:Hermite}
+
+\subsection{Laguerre陪多項式}
+\label{subsec:Laguerre}
+3次元調和振動子ポテンシャルに対する波動関数の動径成分は
+Laguerre陪多項式を用いて書くことができる。
+ここでは、Laguerre陪多項式の定義といくつかの重要な性質について説明する。
+
+Laguerre陪多項式$L_{n}^{(\alpha)}$とは、微分方程式
+\begin{align}
+\label{eq:laguerre_eq}
+    \left[x\frac{d^2}{dx^2} + (\alpha+1-x) \frac{d}{dx}
+    + n \right] L_{n}^{(\alpha)}(x) = 0
+\end{align}
+を満たす多項式系のことをいう。
+ここで、$n$は非負の整数値を、$\alpha$は$\alpha>-1$を満たす実数値を取る。
+$L_{n}^{(\alpha)}(x)$は次のような級数展開で表せることが知られている。
+\begin{align}
+\label{eq:laguerre_exp}
+    L_{n}^{(\alpha)}(x) = \sum_{k=0}^{n} 
+    \frac{\Gamma(n+\alpha+1)}{k!(n-k)!\Gamma(k+\alpha+1)}
+    (-x)^k
+\end{align}
+ここで、$\Gamma(z)$はガンマ関数である。
+これが式\eqref{eq:laguerre_eq}を満たすことは直ちに確認できる。
+他には、
+\begin{align}
+\label{eq:laguerre_Rodrigues}
+    L_{n}^{(\alpha)}(x) = \frac{x^{-\alpha}e^{x}}{n!}
+    \frac{d^n}{dx^n} (x^{n+\alpha}e^{-x} )
+\end{align}
+という表式もしばしば用いられる。
+式\eqref{eq:laguerre_exp}と式\eqref{eq:laguerre_Rodrigues}が等価であることは
+ライプニッツ則から容易に確かめることができる。
+また、$L_{n}^{(\alpha)}(x)$の重要な性質の一つとして、次のような直行性が成り立つ。
+\begin{mybox}[title={Laguerre陪多項式の直行性}]
+\begin{align}
+\label{eq:laguerre_orthog}
+    \int_{0}^{\infty} dx x^{\alpha} e^{-x} L_{n}^{(\alpha)}(x) 
+    L_{m}^{(\alpha)}(x) = \frac{\Gamma(n+\alpha+1)}{n!} \delta_{nm}
+\end{align}
+\end{mybox}
+\begin{leftbar}
+\begin{flushleft}
+(証明) \\
+まず式\eqref{eq:laguerre_Rodrigues}から証明する。
+任意の$m$次多項式$F_m(x)$($m<n$)に対して、
+\begin{align}
+    \int_{0}^{\infty} dx x^{\alpha} e^{-x} L_{n}^{(\alpha)}(x) 
+    F_{m}(x) &= \frac{1}{n!} \int_{0}^{\infty} dx \frac{d^n}{dx^n}
+    (x^{n+\alpha}e^{-x}) F_{m}(x) \notag \\
+    &= \frac{(-1)^n}{n!} \int_{0}^{\infty} dx x^{n+\alpha}e^{-x}
+    \frac{d^n}{dx^n} F_{m}(x) \notag \\
+    &= 0
+\end{align}
+が成り立つ。
+ただし、2行目の等式は部分積分を$n$回行うことで得られる。
+したがって、$L_{n}^{(\alpha)}(x)$は任意の$m$次多項式$F_m(x)$($m<n$)と直行する。
+$n\neq m$のとき、一般に$n>m$か$n<m$のどちらかが成り立つので、
+$L_{n}^{(\alpha)}(x)$と$L_{m}^{(\alpha)}(x)$は直行する。
+
+次に、$n=m$の場合を考える。このとき、先ほどと同様の計算から
+\begin{align}
+    \int_{0}^{\infty} dx x^{\alpha} e^{-x} L_{n}^{(\alpha)}(x) 
+    L_{n}^{(\alpha)}(x) = \frac{(-1)^n}{n!} \int_{0}^{\infty} dx x^{n+\alpha}e^{-x}
+    \frac{d^n}{dx^n} L_{n}^{\alpha}(x) 
+\end{align}
+が成り立つことが分かる。式$\eqref{eq:laguerre_exp}$より
+\begin{align}
+    \frac{d^n}{dx^n} L_{n}^{\alpha}(x) = (-1)^n
+\end{align}
+であるから、
+\begin{align}
+    \int_{0}^{\infty} dx x^{\alpha} e^{-x} L_{n}^{(\alpha)}(x) 
+    L_{n}^{(\alpha)}(x) &= \frac{1}{n!} \int_{0}^{\infty} dx x^{n+\alpha}e^{-x}
+    \notag \\
+    &= \frac{\Gamma(n+\alpha+1)}{n!}
+\end{align}
+を得る。
+以上より、式\eqref{eq:laguerre_orthog}の直行性が証明された。
+\end{flushleft}
+\end{leftbar}
+
+また、Laguerre陪多項式には以下のようないくつかの便利な公式が成り立つ。
+本節での計算でたびたび用いるため、ここにまとめておく。
+\begin{mybox}[title={Laguerre陪多項式の公式}]
+\begin{align}
+    \label{eq:lag_fom_xderiv}
+    x\frac{d}{dx} L^{(\alpha)}_{n}(x) &= n L^{(\alpha)}_{n}(x)
+    - (n+\alpha) L^{(\alpha-1)}_{n-1}(x) \\
+    \label{eq:lag_fom_alpha}
+    L^{(\alpha)}_{n}(x) &= L^{(\alpha+1)}_{n}(x)
+    - L^{(\alpha+1)}_{n-1}(x) \\
+    \label{eq:lag_fom_xL}
+    xL_{n}^{\alpha+1}(x) & = -(n+1) L_{n+1}^{\alpha}(x)
+    + (n+\alpha+1) L_{n}^{\alpha}(x)
+\end{align}
+\end{mybox}
+\begin{leftbar}
+\begin{flushleft}
+(証明) \\
+\red{後で書く!!}
+\end{flushleft}
+\end{leftbar}
+
+\subsection{3次元調和振動子基底}
+\label{subsec:3d_HO}
+ここでは、3次元調和振動子ポテンシャルにおけるシュレディンガー方程式の固有関数を求め、
+その性質について議論する。
+
+3次元のシュレディンガー方程式は次のように書かれる。
+\begin{align}
+\label{eq:schr_eq_HO}
+    \left[ -\frac{\hbar^2}{2m} \nabla^2 + \frac{1}{2} m\omega^2 r^2
+    \right] \psi(\bm{r}) = E\psi(\bm{r})
+\end{align}
+一般に、中心力ポテンシャル中のシュレディンガー方程式は波動関数$\psi(\bm{r})$を
+\begin{align}
+\label{eq:exp_nonrel}
+    \psi(\bm{r}) = R_{nl}(r) Y_{lm}(\Omega)
+\end{align}
+と展開することで動径方向の1次元問題に帰着することができる。
+ここでは、
+式\eqref{eq:exp_nonrel}を式\eqref{eq:schr_eq_HO}に代入することで、
+\begin{align}
+\label{eq:HO_1d}
+    \left[ -\frac{\hbar^2}{2m} \frac{d^2}{dr^2} + \frac{1}{2} m\omega^2 r^2
+    + \frac{\hbar^2l(l+1)}{2mr^2}
+    \right] u_{nl}(r) = E_{nl} u_{nl}(r)
+\end{align}
+が得られる。
+ここで、$u_{nl}(r)=rR_{nl}(r)$である。
+
+まず、式\eqref{eq:HO_1d}のエネルギー固有値について考える。
+$r$の代わりに無次元変数
+\begin{align}
+\label{eq:def_zeta}
+    \zeta = \sqrt{\frac{m\omega}{\hbar}} r = \frac{r}{b_0}
+\end{align}
+を導入すると、式\eqref{eq:HO_1d}は
+\begin{align}
+    \left[ \frac{d^2}{d\zeta^2} + \epsilon - \zeta^2
+    - \frac{l(l+1)}{\zeta^2}
+    \right] u_{nl}(\zeta) = 0
+\end{align}
+と書き直せる。
+ただし、$\epsilon=\frac{2E_{nl}}{\hbar\omega}$である。
+さらに、$u_{nl}(\zeta)$が
+\begin{align}
+    u_{nl}(\zeta) = \zeta^{l+1} e^{-\frac{\zeta^2}{2}} f(\zeta)
+\end{align}
+という形で書けると仮定すると(この仮定は原点付近および無限遠方での$u_{nl}(\zeta)$
+の漸近形から動機付けられる)、$f(\zeta)$が満たすべき方程式
+\begin{align}
+    \left[ \zeta\frac{d^2}{d\zeta^2} + 2(l+1-\zeta^2) \frac{d}{d\zeta}
+    + (\epsilon - 2l - 3) \zeta
+    \right] f(\zeta) = 0
+\end{align}
+を得る。さらに、$\xi=\zeta^2$とおき、$f(\zeta)=g(\xi)$と表すと、
+\begin{align}
+\label{eq:HO_xi}
+    \left[ \xi\frac{d^2}{d\xi^2} + (l+\frac{3}{2}-\xi) \frac{d}{d\xi}
+    + \frac{1}{4}(\epsilon - 2l - 3) \right] g(\xi) = 0
+\end{align}
+が得られる。
+この方程式は合流型超幾何微分方程式と呼ばれる形であり、
+$g(\xi)$が無限遠で多項式になるための条件は$(\epsilon-2l-3)/4=n$
+であることが知られている。
+したがって、3次元調和振動子のエネルギー固有値は
+\begin{align}
+\label{eq:HO_energy}
+    E = \hbar\omega (2n+l+\frac{3}{2})
+\end{align}
+であるとわかる。
+
+次に、3次元調和振動子の固有関数を求める。
+エネルギー固有値\eqref{eq:HO_energy}を\eqref{eq:HO_xi}に代入することで、
+\begin{align}
+    \left[ \xi\frac{d^2}{d\xi^2} + (l+\frac{3}{2}-\xi) \frac{d}{d\xi}
+    + n \right] g(\xi)
+\end{align}
+を得るが、これはLaguerre陪多項式が満たす微分方程式\eqref{eq:laguerre_eq}において
+$\alpha=l+\frac{1}{2}$とした場合である。
+したがって、最終的な$R_{nl}$は
+\begin{align}
+    R_{nl} = b_0^{-3/2} N_{nl} \xi^{\frac{l}{2}} e^{-\frac{\xi}{2}} 
+    L_{n}^{l+\frac{1}{2}}
+\end{align}
+となる。
+ただし、$b_0$は式\eqref{eq:def_zeta}で導入された調和振動子系の典型的な長さスケールであり、
+$R_{nl}(r)$の次元を明確に規格化定数$N_{nl}$とは別にした。
+最後に、規格化定数$N_{nl}$を求めよう。
+$R_{nl}$はエルミート演算子の固有状態であるから、当然以下の直行条件を満たす。
+\begin{align}
+    \int_{0}^{\infty} r^2dr R_{nl}(r) R_{n'l'}(r) = \delta_{nn'}\delta_{ll'}
+\end{align}
+$n=n'$かつ$l=l'$のときに上の積分を計算すると、
+\begin{align}
+    \int_{0}^{\infty} r^2dr R_{nl}(r) R_{nl}(r) &=
+    b_0^{-3} (N_{nl})^2 \int_{0}^{\infty} r^2dr \xi^{l} e^{-\xi}
+    L_{n}^{l+\frac{1}{2}}(\xi) L_{n}^{l+\frac{1}{2}}(\xi)
+    \notag \\
+    &= \frac{1}{2} (N_{nl})^2 \int_{0}^{\infty} dr \xi^{l+\frac{1}{2}} e^{-\xi}
+    L_{n}^{l+\frac{1}{2}}(\xi) L_{n}^{l+\frac{1}{2}}(\xi)
+    \notag \\
+    &= \frac{1}{2} (N_{nl})^2 \frac{\Gamma(n+l+\frac{3}{2})}{n!}
+\end{align}
+となる。ただし、最後の行でLaguerre陪多項式の直行性\eqref{eq:laguerre_orthog}を用いた。
+したがって、規格化定数$N_{nl}$が
+\begin{align}
+    N_{nl} = \sqrt{\frac{2n!}{\Gamma(n+l+\frac{3}{2})}}
+\end{align}
+と表されることが分かる。

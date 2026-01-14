@@ -1,0 +1,62 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+}
+
+p {
+    font-size: 18px;
+}
+
+.main-header {
+    background-color: rgb(13, 13, 13); /* 背景色 */
+    padding: 10px; /* 余白を追加 */
+    h1 {
+        color: #f0f0f0; /* 文字の色 */
+    }
+}
+
+.tabs {
+    background-color: rgb(13, 13, 13); /* 背景色 */
+    color: #f0f0f0; /* 文字の色 */
+    padding: 0px 10px 0px 10px; /* 余白を追加 */
+    height: 50px;
+}
+
+.tab-button {
+    background-color: rgb(13, 13, 13); /* 背景色 */
+    color: #f0f0f0;  /* 文字の色 */
+    width: 200px;  /* 幅 */
+    height: 45px;  /* 高さ */
+    border: none;  /* 枠線なし */
+    padding: 10px 20px;  /* ボタンの内側の余白 */
+    font-size: 16px;  /* 文字のサイズ */
+    cursor: pointer;  /* カーソルを指マークに */
+    border-radius: 5px 5px 0px 0px;  /* 角を丸くする */
+    margin: 5px;  /* ボタン間の余白 */
+    transition: background-color 0.3s ease;  /* ホバー時のアニメーション */
+}
+
+/* ホバー（マウスオーバー）時のデザイン */
+.tab-button:not(.active):hover {
+    background-color: #3d3d3d;
+}
+.tab-button.active:hover {
+    background-color: #c5c5c5;
+}
+
+/* 選択中のタブ（アクティブ状態） */
+.active {
+    background-color: #f0f0f0;
+    color: rgb(13, 13, 13);
+    font-weight: bold;  /* 太字 */
+}
+
+/* ボタンを押したときの動き */
+.tab-button:active {
+    transform: scale(0.95);  /* クリック時に少し縮小 */
+}

@@ -1,0 +1,81 @@
+\documentclass[11pt]{ltjsarticle}
+
+\usepackage{multicol}
+
+%文字の位置指定
+\usepackage[margin=20mm]{geometry}
+%インデント
+\usepackage{indentfirst}
+
+\usepackage{url}
+\usepackage{comment}
+\usepackage{makeidx}
+\usepackage{fix-cm}
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{threeparttable}
+\usepackage{enumerate}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{caption}
+\usepackage{mhchem}
+\usepackage{slashed}
+\usepackage{bbm}
+\captionsetup{font=md,labelfont=md}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,       % trueにすると枠ではなく文字に色が付く
+    linkcolor=blue,        % 内部リンクの色（目次、参照など）
+    citecolor=blue,       % 参考文献のリンクの色
+    urlcolor=magenta,      % URLのリンクの色
+    breaklinks=true,       % URLが長くなったときに自動で改行する
+}
+
+\usepackage{graphicx}
+\usepackage{hhline}
+\usepackage{multicol}
+\usepackage{cite}
+\usepackage{tabularx}
+
+\def\slash#1{\hspace{-.3em}\not\!#1}
+
+\usepackage{xcolor}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\usepackage{chngcntr}
+\numberwithin{equation}{subsection}
+\numberwithin{figure}{subsection}
+\numberwithin{table}{subsection}
+
+\usepackage{framed}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+% 色の定義（もしあれば）
+\definecolor{myblue}{RGB}{230,240,255}
+\definecolor{myborderblue}{RGB}{100,150,200}
+
+\newtcolorbox{mybox}[1][]{ % #1はオプション引数用
+    colback=white,      % 背景色 (緑を5%混ぜた白)
+    colframe=black,    % 枠線の色 (緑を75%混ぜた黒)
+    boxsep=5pt,                 % 枠線と内容の間隔
+    arc=3mm,                    % 角の丸み (例: 5mm)
+    boxrule=1pt,                % 枠線の太さ
+    left skip=0pt, right skip=0pt, % ボックスの左右の余白（ページ全体を使うなら0pt）
+    #1 % オプション引数を適用
+}
+
+
+
+
+\begin{document}
+\title{中性子星と磁場}
+\author{橘 刀生}
+\date{更新日 : \today}
+\maketitle
+
+
+
+\end{document}

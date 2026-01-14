@@ -1,0 +1,520 @@
+\section{数値計算上の注意点}
+
+\subsection{数値積分}
+本説では、行列要素の計算などでたびたび現れる数値積分に関して、
+これを効率的に実装するためのGauss求積法を紹介する。
+本説の内容は\cite{NumericalAnalysis}に基づく。
+
+\subsubsection{ラグランジュ補完公式}
+ある関数$f(x)$に対して、
+区間$[a,b]$の中の$n$個の相異なる点$x_1,\dots,x_n$において
+$f(x)$と等しい連続な近似式$f_n(x)$を
+$f(x)$の補完式という:
+\begin{align}
+    f(x_i) = f_n(x_i) ~~~ (i=1,\dots,n)
+\end{align}
+特に、$f_n(x)$を有限次の多項式で与えることが本節の目的である。
+
+今、
+$F_n(x)=(x-x_1)(x-x_2)\cdots(x-x_n)$を用いて
+\begin{align}
+    \label{eq:Lag_interp_formula}
+    f_n(x) = \sum_{i=1}^{n} \frac{F_n(x)}{(x-x_i)F'_n(x_i)}f(x_i)
+\end{align}
+とすれば、$f_n(x)$は$f(x_i)$の補完式となる。
+これをラグランジュ補完公式という。
+式\eqref{eq:Lag_interp_formula}が補完式を与えることは、
+\begin{align}
+    \frac{F_n(x)}{(x-x_i)F'_n(x_i)}
+    = \frac{(x-x_1)\cdots(x-x_{i-1})(x-x_{i+1})\cdots(x-x_n)}
+    {(x_i-x_1)\cdots(x_i-x_{i-1})(x_i-x_{i+1})\cdots(x_i-x_n)}
+\end{align}
+であることから容易に確かめられる。
+また、$F_n(x)$の定義から$n$個の点に対するラグランジュ補完公式は
+たかだか$n-1$次元の多項式であることがわかる
+(さらに、$n$個の点に対するラグランジュ補完公式が一意に定まることもわかる)。
+
+\subsubsection{補完型積分公式}
+\label{subsubsec: interp_int}
+ある関数$f(x)$に対して、次のような積分
+\begin{align}
+    \label{eq:original_int}
+    I = \int_a^b f(x) w(x) dx
+\end{align}
+を考える。
+ただし、$w(x)$は重み関数であり、
+次の性質を満たす。
+\begin{itemize}
+    \item 区間$[a,b]$において、有限個のゼロ点を除いて$w(x)>0$
+    \item $\displaystyle\int_a^bx^iw(x)$が非負整数$i$に対して有界
+\end{itemize}
+このとき、$f(x)$をラグランジュ補完公式\eqref{eq:Lag_interp_formula}
+で近似することにより、
+積分の近似値を有限個の点の離散和の形で与えることを試みる。
+式\eqref{eq:original_int}の$f(x)$を$f_n(x)$に置き換えた積分を
+\begin{align}
+    \label{eq:interp_int}
+    I_n = \int_a^b f_n(x) w(x) dx
+\end{align}
+と書くこととする。
+ここで留意すべき点として、
+$f(x)$が$n-1$次以下の多項式出会った場合、
+補完式の定義から明らかに$f(x)=f_n(x)$が成り立つ。
+そのため、このとき$I_n$は厳密な積分値を与える。
+式\eqref{eq:interp_int}に式\eqref{eq:Lag_interp_formula}を代入すると、
+\begin{align}
+    \label{eq:int_formula_interp}
+    I_n &= \int_a^b \sum_{i=1}^{n}
+    \frac{F_n(x)}{(x-x_i)F'_n(x_i)}f(x_i) w(x) dx
+    \notag \\
+    &= \sum_{i=1}^{n} f(x_i)
+    \int_a^b \frac{F_n(x)}{(x-x_i)F'_n(x_i)} w(x) dx
+    \notag \\
+    &= \sum_{i=1}^{n} f(x_i) A_i
+\end{align}
+となる。
+ここで、最後の行では
+\begin{align}
+    A_i = \int_a^b \frac{F_n(x)}{(x-x_i)F'_n(x_i)} w(x) dx
+\end{align}
+とおいた。
+式\eqref{eq:int_formula_interp}は有限個の点の離散和によって
+近似的に積分値を与える公式である。
+ただし、$A_i$の値は$f(x)$には依存せず、
+$n$個の点$x_1,\dots,x_n$の位置と重み関数$w(x)$の形状のみに依存する。
+また、繰り返しになるが式\eqref{eq:int_formula_interp}の積分は
+$f(x)$が$n-1$次以下の多項式である場合には厳密な値を与える。
+
+\subsubsection{Gauss求積法}
+式\eqref{eq:int_formula_interp}によって、
+$n$個の点における離散和の形で積分の近似値を与えることができた。
+この$n$個の点を「賢く」取る方法の一つが本節で説明するGauss求積法である。
+
+ここでは、区間$[a,b]$と重み関数$w(x)$に関して直行する多項式系
+$\{p_n(x)\}$を考える。
+すなわち、
+\begin{align}
+    \label{eq:def_general_innert_prod}
+    \ev{p_n,p_m} =
+    \int_a^b p_n(x)p_m(x)w(x) dx = \lambda_n \delta_{nm}
+\end{align}
+が成り立つ。
+Gauss求積法では、$n$個の点として
+この多項式系の$n$次多項式$p_n(x)$のゼロ点
+$a_1,\dots,a_n$を選ぶ。
+ここで、$n$次の直行多項式$p_n(x)$は
+区間$[a,b]$において$n$個の相異なるゼロ点を持つことが知られているため、
+この取り方は妥当である。
+このとき、適当な係数$\mu_n$を用いると
+\begin{align}
+    p_n(x) = \mu_n (x-a_1)(x-a_2)\cdots(x-a_n)
+\end{align}
+が成り立つため、
+ラグランジュの補完公式\eqref{eq:Lag_interp_formula}から
+$f(x)$の補完式$f_n(x)$は
+\begin{align}
+    \label{eq:orthog_interp}
+    f_n(x) = \sum_{i=1}^{n} \frac{p_n(x)}{(x-a_i)p'_n(a_i)}f(a_i)
+\end{align}
+と書ける。
+
+しかし、実際にGauss求積の公式を導出するには
+式\eqref{eq:orthog_interp}の形はあまり便利ではない。
+そのため、直行多項式系の性質を用いて
+式\eqref{eq:orthog_interp}をより便利な形に変形する必要がある。
+この段落では、その変形の過程とそれに必要な直行多項式系の性質について
+解説する。
+上の議論でも少し言及したが、
+$n$次の直行多項式$p_n(x)$のノルムを$\lambda_n>0$とし、
+最高次の係数を$\mu_n>0$とする。
+このとき、任意の直行多項式系に対して
+次のような三項間漸化式が成り立つ。
+\begin{mybox}[title=直行多項式の三項間漸化式]
+\begin{align}
+    \label{eq:three_term_recurrence}
+    p_k(x) = (\alpha_kx+\beta_k)p_{k-1}(x) - \gamma_kp_{k-2}(x)
+    ~~~ (k=1,2,\dots)
+\end{align}
+\begin{align}
+    \label{eq:coeff_bj}
+    \alpha_k = \frac{\mu_k}{\mu_{k-1}},
+    ~~
+    \beta_k = -\frac{\ev{xp_{k-1},p_{k-1}}}{\lambda_{k-1}}\alpha_k,
+    ~~
+    \gamma_k = \frac{\alpha_k}{\alpha_{k-1}}\frac{\lambda_{k-1}}{\lambda_{k-2}}
+\end{align}
+\end{mybox}
+\begin{leftbar}
+\begin{flushleft}
+(証明) \\
+$k\geq1$を満たす整数$k$に対して、
+\begin{align*}
+    P^{(k-1)}(x) = p_k(x) - \frac{\mu_k}{\mu_{k-1}}xp_{k-1}(x)
+\end{align*}
+を考えると、$k$次の項が打ち消し合うため$P^{(k-1)}(x)$は$k-1$次の多項式となる。
+任意の$k-1$次の多項式は$p_{k-1}(x),\dots,p_0(x)$の線型結合で表されるから、
+それを
+\begin{align*}
+    P^{(k-1)}(x) = \sum_{j=0}^{k-1} b_j p_j(x)
+\end{align*}
+と書く。
+このとき、係数$b_j$は
+\begin{align*}
+    b_j &= \frac{\ev{P^{(k-1)},p_j}}{\lambda_j} \\
+    &= \frac{\ev{p_k,p_j}}{\lambda_j} 
+    - \frac{\mu_k}{\mu_{k-1}}\frac{\ev{xp_{k-1},p_j}}{\lambda_j}
+    \\
+    &= -\frac{\mu_k}{\mu_{k-1}}\frac{\ev{xp_{k-1},p_j}}{\lambda_j} 
+\end{align*}
+と表せる。
+ここで、$n$次の直行多項式が任意の$n-1$次以下の多項式と直行することを用いた。
+また、内積の定義\eqref{eq:def_general_innert_prod}より明らかに
+\begin{align*}
+    \ev{xp_{k-1},p_j} = \ev{p_{k-1},xp_j}
+\end{align*}
+であるから、$j<k-2$のとき$b_j=0$である。
+$j=k-1$のときは
+\begin{align*}
+    b_{k-1} = -\frac{\mu_k}{\mu_{k-1}}\frac{\ev{xp_{k-1},p_{k-1}}}{\lambda_{k-1}}
+\end{align*}
+$j=k-2$のときは
+\begin{align*}
+    b_{k-2} = \frac{\mu_k}{\mu_{k-1}}\frac{\ev{xp_{k-1},p_{k-2}}}{\lambda_{k-2}}
+\end{align*}
+であるとわかる。
+したがって、
+\begin{align*}
+    \alpha_k = \frac{\mu_k}{\mu_{k-1}},
+    ~~
+    \beta_k = -\frac{\ev{xp_{k-1},p_{k-1}}}{\lambda_{k-1}}\alpha_k,
+    ~~
+    \gamma_k = \frac{\ev{xp_{k-1},p_{k-2}}}{\lambda_{k-2}}\alpha_k
+\end{align*}
+とおくと\eqref{eq:three_term_recurrence}が得られる。
+さらに、$p_{k-1}$に関する三項漸化式
+\begin{align*}
+    p_{k-1}(x) = (\alpha_{k-1}x+\beta_{k-1})p_{k-2}(x) - \gamma_{k-1}p_{k-3}(x)
+\end{align*}
+に関して、両辺$p_{k-1}(x)$と内積を取ると、
+\begin{align*}
+    \ev{p_{k-1},p_{k-1}} &= \alpha_{k-1}\ev{xp_{k-2},p_{k-1}}
+    = \alpha_{k-1}\ev{p_{k-2},xp_{k-1}} \\
+    &= \frac{\alpha_{k-1}\lambda_{k-2}}{\alpha_k}\gamma_{k}
+\end{align*}
+となるので、これを整理することで\eqref{eq:coeff_bj}
+における$\gamma_k$の表式が得られる。
+\end{flushleft}
+\end{leftbar}
+この三項漸化式を用いることで、次の
+Kristoffel-Darbouxの恒等式を示すことができる。
+\begin{mybox}[title=Kristoffel-Darbouxの恒等式]
+\begin{align}
+    \label{eq:K-D_identity}
+    \sum_{k=0}^{n-1} \frac{p_k(x)p_k(y)}{\lambda_k} 
+    = \frac{\mu_{n-1}}{\mu_n\lambda_{n-1}}
+    \frac{p_n(x)p_{n-1}(y)-p_{n-1}(x)p_n(y)}{x-y}
+\end{align}
+\end{mybox}
+\begin{leftbar}
+\begin{flushleft}
+(証明) \\
+まずはじめに
+\begin{align*}
+    S_k(x) = \frac{\mu_{k-1}}{\mu_k\lambda_{k-1}} 
+    \left( p_k(x)p_{k-1}(y) - p_{k-1}(x)p_k(y) \right)
+\end{align*}
+とおく。
+三項漸化式\eqref{eq:three_term_recurrence}を用いて$S_k(x)$を変形すると
+\begin{align*}
+    S_k(x) &= \frac{\mu_{k-1}}{\mu_k\lambda_{k-1}} 
+    \left[  \left\{(\alpha_kx+\beta_k)p_{k-1}(x)+\gamma_kp_{k-2}(x)\right\}
+    p_{k-1}(y) \right. \\
+    & ~~~~~~~~~~~~~~ \left.
+    - p_{k-1}(x)
+    \left\{(\alpha_ky+\beta_k)p_{k-1}(y)+\gamma_kp_{k-2}(y)\right\}
+    \right] \\
+    &= \frac{\mu_{k-1}}{\mu_k\lambda_{k-1}} \left[
+    \alpha_k(x-y)p_{k-1}(x)p_{k-1}(y) \right. \\
+    & ~~~~~~~~~~~~~~ \left.
+    + \gamma_k \left\{p_{k-1}(x)p_{k-2}(y) 
+    - p_{k-2}(x)p_{k-1}(y)\right\}
+    \right]
+\end{align*}
+となる。
+ここで、$\alpha_k$と$\gamma_k$の定義\eqref{eq:coeff_bj}を用いると、
+この式は
+\begin{align*}
+    S_k(x) - S_{k-1}(x) = \frac{p_{k-1}(x)p_{k-1}(y)}{\lambda_{k-1}}(x-y)
+\end{align*}
+と書き直せる。
+この式の両辺を$k=1$から$k=n$まで足し合わせると、
+\begin{align*}
+    (x-y)\sum_{k=0}^{n} \frac{p_k(x)p_k(y)}{\lambda_k}
+    = S_n(x) - S_0(x)
+    = S_n(x)
+\end{align*}
+となる。ここで、$p_{-1}(x)=0$であることを用いた。
+この式を整理することで、式\eqref{eq:K-D_identity}が得られる。
+\end{flushleft}
+\end{leftbar}
+ここから、式\eqref{eq:K-D_identity}を用いて
+直行多項式による補完式\eqref{eq:orthog_interp}をより便利な形に変形する。
+$p_n(x)$のゼロ点$a_1,\dots,a_n$に関して、
+式\eqref{eq:K-D_identity}において$y=a_i$とすると
+\begin{align}
+    \sum_{k=0}^{n-1} \frac{p_k(x)p_k(a_i)}{\lambda_k}
+    = \frac{\mu_{n-1}}{\mu_n\lambda_{n-1}}
+    \frac{p_n(x)p_{n-1}(a_i)}{x-a_i}
+\end{align}
+これを用いて\eqref{eq:orthog_interp}を整理すると、
+\begin{align}
+    \label{eq:gauss_interp}
+    f_n(x)& = \sum_{i=1}^{n} \frac{\mu_n\lambda_{n-1}} {\mu_{n-1}}
+    \frac{1}{p_{n-1}(a_i)p'_n(a_i)}
+    \sum_{k=0}^{n-1} \frac{p_k(x)p_k(a_i)}{\lambda_k} f(a_i)
+    \notag \\
+    &= \sum_{i=1}^{n} w_i
+    \sum_{k=0}^{n-1} \frac{p_k(x)p_k(a_i)}{\lambda_k} f(a_i)
+\end{align}
+となる。
+ここで、
+\begin{align*}
+    w_i = \frac{\mu_n\lambda_{n-1}} {\mu_{n-1}}
+    \frac{1}{p_{n-1}(a_i)p'_n(a_i)}
+\end{align*}
+とおいた。
+式\eqref{eq:gauss_interp}は直行多項式のゼロ点に関する
+ラグランジュ補完公式\eqref{eq:Lag_interp_formula}と等価であるが、
+特別に直行多項式補完と呼ばれる。
+
+例のごとく、この補完式を用いて、$f(x)$に関する積分\eqref{eq:original_int}の近似値を
+$f_n(x)$に関する積分によって与えるとする。
+このとき、
+\begin{align}
+    I_n &= \int_a^b f_n(x) w(x) dx \notag \\
+    &= \sum_{i=1}^{n} w_i \sum_{k=0}^{n-1}
+    \frac{p_k(a_i)}{\lambda_k} f(a_i)
+    \int_a^b p_k(x) w(x) dx \notag \\
+    &= \sum_{i=1}^{n} w_i \sum_{k=0}^{n-1}
+    \frac{p_k(a_i)}{\lambda_k} f(a_i) 
+    \frac{\lambda_0}{\mu_0} \delta_{k0} \notag \\
+    &= \sum_{i=1}^{n} w_i f(a_i)
+\end{align}
+が得られる。
+ただし、2行目から3行目の変形および3行目から4行目の変形で
+$p_0(x)=\mu_0$であることを用いた。
+
+$2n-1$次以下の多項式に対して、$I_n$が厳密な積分値$I$を
+与えることを示そう。
+$f(x)$を$p_n(x)$を割った商を$q_{n-1}(x)$、
+余りを$r_{n-1}(x)$とする:
+\begin{align}
+    f(x) = q_{n-1}(x)p_n(x) + r_{n-1}(x)
+\end{align}
+このとき、$q_{n-1}(x),r_{n-1}(x)$はたかだか$n-1$次多項式である。
+$p_n(x)$が任意の$n-1$次以下の多項式と直行することを思い出すと、
+元の積分$I$は
+\begin{align}
+    \label{eq:integral_mod}
+    I &= \int_a^b q_{n-1}(x)p_n(x)w(x) dx 
+    + \int_a^b r_{n-1}(x)w(x) dx  \notag \\
+    &= \int_a^b r_{n-1}(x)w(x) dx 
+\end{align}
+と表せることがわかる。
+同様に、$a_i$が$p_n(x)$の零点であることから$I_n$は
+\begin{align}
+    \label{eq:interp_mod}
+    I_n = \sum_{i=1}^{n} w_i r_{n-1}(a_i)
+\end{align}
+と表せる。
+式\eqref{eq:integral_mod},\eqref{eq:interp_mod}を見比べると、
+$I,I_n$がそれぞれ$r_{n-1}(x)$に関する積分とその補完型公式による
+近似式に帰着していることがわかる。
+\ref{subsubsec: interp_int}節で示したように補完型積分公式は
+$n-1$次以下の多項式に対して厳密な積分値を与えるので、
+$f(x)$が$2n-1$次以下の多項式のときには$I=I_n$である。
+
+以上の結果をまとめると、次のGauss型積分公式が導かれる。
+\begin{mybox}[title=Gauss型積分公式]
+区間$[a,b]$及び重み関数$w(x)$に関する直行多項式$p_n(x)$を用いることで、
+$f(x)$に関する積分は次の近似式で与えられる。
+\begin{align}
+    \label{eq:gauss_int_formula}
+    \int_a^b f(x) w(x) \simeq 
+    \sum_{i=1}^{n} w_i f(a_i)
+\end{align}
+ここで、$a_1,\dots,a_n$は$p_n(x)$のゼロ点であり、
+各点での$w_i$は
+\begin{align}
+    \label{eq:weight_gauss}
+    w_i = \frac{\mu_n\lambda_{n-1}} {\mu_{n-1}}
+    \frac{1}{p_{n-1}(a_i)p'_n(a_i)}
+\end{align}
+で与えられる。
+\end{mybox}
+
+\subsubsection{Golub-Welschのアルゴリズム}
+Gauss求積法を実装するためには直行多項式の零点の情報が必要である。
+実際には、Gauss求積法を実行するライブラリが存在し、必ずしもこれらの零点を
+自分で計算する必要はないが、
+場合によってはその必要があるかもしれない。
+そのため、本節では直行多項式の零点を効率的に計算する方法として、
+Golub-Welschのアルゴリズムを紹介する。
+
+$n$次の直行多項式$p_n(x)$に関して
+$p_n(a_i)=0$を満たす$n$個の点$a_1,\dots,a_n$を求めたいわけであるが、
+一般に$n$次多項式の根を数値的に求めることは難しい
+(解析的に求めるなどもってのほかである)。
+しかし、直行多項式の三項間漸化式\eqref{eq:three_term_recurrence}を
+うまく利用することで、$n$次多項式の根を求める問題が$n$次元正方行列の
+固有値問題に帰着される。
+この手法がGolub-Welschのアルゴリズムである。
+今、規格化のために
+$\tilde{p}_n(x)=p_n(x)/\sqrt{\lambda_n}$と、
+三項間漸化式\eqref{eq:three_term_recurrence}は
+\begin{align}
+    x\tilde{p}_k(x) = \tilde{\alpha}_{k+1}\tilde{p}_{k+1}(x)
+    + \tilde{\beta}_k \tilde{p}_k(x)
+    + \tilde{\alpha}_{k}
+    \tilde{p}_{k-1}(x)
+\end{align}
+と書き直せる。
+ただし、
+\begin{align}
+    \tilde{\alpha}_k = \sqrt{\frac{\lambda_k}{\lambda_{k-1}}}
+    \frac{1}{\alpha_k},
+    ~~~
+    \tilde{\beta}_k = - \frac{\beta_{k+1}}{\alpha_{k+1}}
+\end{align}
+である。
+$x=a_i$に対して
+この方程式を$k=0,\dots,n-1$のときに適用すると、
+$\tilde{p}_{-1}(x)=0$かつ$\tilde{p}_n(a_i)=0$であることから、
+\begin{align}
+    \label{eq:GW_algorithm}
+    a_i \left(
+    \begin{array}{c}
+        \tilde{p}_0(a_i) \\
+        \tilde{p}_1(a_i) \\
+        \vdots \\
+        \tilde{p}_{n-1}(a_i)
+    \end{array}
+    \right)
+    = \left(
+    \begin{array}{ccccc}
+        \tilde{\beta}_0 & \tilde{\alpha}_1 & & & 0 \\
+        \tilde{\alpha}_1 & \tilde{\beta}_1 & \tilde{\alpha}_2 & & \\
+        & \tilde{\alpha}_2 & \ddots & \ddots & \\
+        & & \ddots & \tilde{\beta}_{n-2} & \tilde{\alpha}_{n-1} \\
+        0 & & & \tilde{\alpha}_{n-1} & \tilde{\beta}_{n-1}
+    \end{array}
+    \right) \left(
+    \begin{array}{c}
+        \tilde{p}_0(a_i) \\
+        \tilde{p}_1(a_i) \\
+        \vdots \\
+        \tilde{p}_{n-1}(a_i)
+    \end{array}
+    \right)
+\end{align}
+と表せる。
+したがって、右辺の行列を対角化することでその固有値として$a_i$が得られる。
+
+さらに、重み$w_i$もこの固有ベクトルを用いて表すことができる。
+Kristoffel-Darbouxの恒等式\eqref{eq:K-D_identity}において
+$x=y=a_i$とすると、
+\begin{align}
+    \sum_{k=0}^{n-1} \tilde{p}_k(a_i)^2
+    &= \frac{\mu_{n-1}}{\mu_n} \sqrt{\frac{\lambda_n}{\lambda_{n-1}}}
+    \lim_{y \to x}
+    \left. \frac{\tilde{p}_n(x)\tilde{p}_{n-1}(y) -
+    \tilde{p}_{n-1}(x)\tilde{p}_n(y)}{x-y}
+    \right|_{x=a_i} \notag\\
+    &= \frac{\mu_{n-1}}{\mu_n} \sqrt{\frac{\lambda_n}{\lambda_{n-1}}}
+    \left(\tilde{p}'_n(a_i)\tilde{p}_{n-1}(a_i) 
+    - \tilde{p}_{n-1}'(a_i)\tilde{p}_n(a_i)\right) \notag \\
+    &= \frac{\mu_{n-1}}{\mu_n} \sqrt{\frac{\lambda_n}{\lambda_{n-1}}}
+    \tilde{p}'_n(a_i)\tilde{p}_{n-1}(a_i)
+\end{align}
+となるので、重み$w_i$は式\eqref{eq:weight_gauss}より
+\begin{align}
+    w_i = \frac{1}{\sum_{k=0}^{n-1} \tilde{p}_k(a_i)^2}
+\end{align}
+と表せる。
+ここで分母に現れるのは、式\eqref{eq:GW_algorithm}の固有ベクトルのノルムである。
+数値的には、これらの固有ベクトルはノルムが1に規格化されていることが多いので、
+実際に得られる固有ベクトル$\bm{v}_i$はある定数$C_i$を用いて
+\begin{align}
+    \bm{v}_i = C_i \left(
+    \begin{array}{c}
+        \tilde{p}_0(a_i) \\
+        \tilde{p}_1(a_i) \\
+        \vdots \\
+        \tilde{p}_{n-1}(a_i)
+    \end{array}
+    \right)
+\end{align}
+と書ける。
+また、$\bm{v}_i$のノルムが1であることから
+\begin{align}
+    C_i = \frac{1}{\sqrt{\sum_{k=0}^{n-1} \tilde{p}_k(a_i)^2}}
+\end{align}
+である。
+したがって、重み$w_i$は定数$C_i^2$に他ならない。
+ここで、規格化された$0$次の多項式は$\tilde{p}_0(x)=1/\sqrt{\lambda_0}$であるから、
+数値的に得られる固有ベクトル$\bm{v}_i$の第一成分は
+\begin{align}
+    v_{i,1} = \frac{1}{\sqrt{\lambda_0}} C_i
+\end{align}
+である。
+したがって、重み$w_i$は
+\begin{align}
+    w_i = \lambda_0 v_{i,1}^2
+\end{align}
+と表せる。\footnote{
+このアルゴリズムは、直行多項式の零点と重みの両者を求めることができるが、
+実際には重みの値は非常に小さくなることが多い。
+そのため、数値的に重みを求める際に真の重みの値が誤差に埋もれてしまうことがある。
+この問題を避けるために、このアルゴリズムで求めるのは零点のみとし、
+重みは解析的な式を用いて求める方が良い。}
+
+\subsubsection{Gauss型積分公式の具体例}
+本節では具体的な区間$[a,b]$と重み$w(x)$に関して、
+式\eqref{eq:gauss_int_formula}で与えられたGauss型積分公式の
+実用的な形を紹介する。
+
+\paragraph{Gauss-Legendre型公式}
+区間$[-1,1]$及び重み関数$w(x)=1$によって特徴づけられる直交多項式は
+Legendre多項式$P_n(x)$である。
+Legendre多項式に関しては付録\ref{subsec:Legendre}でまとめている。
+Legendre多項式に対しては$\mu_n=(2n-1)!!/n!$かつ$\lambda_n=2/(2n+1)$
+である。
+また、$(1-x^2)P'_n(x)=nP_{n-1}(x)-nxP_n(x)$が成り立つことを考慮すると、
+重み$w_i$は
+\begin{align}
+    w_i = \frac{2(1-a_i^2)}{n^2\{P_{n-1}(a_i)\}^2}
+\end{align}
+
+\paragraph{Gauss-Laguerre型公式}
+区間$[0,\infty)$及び重み関数$w(x)=e^{-x}$によって特徴づけられる直交多項式は
+Laguerre多項式$L_n(x)$である。
+Laguerre多項式に関しては付録\ref{subsec:Laguerre}でまとめている。
+Laguerre多項式に対しては$\mu_n=(-1)^n/n!$かつ$\lambda_n=1$
+である。
+また、$xL'_n(x)=n(L_n(x)-L_{n-1}(x))$が成り立つことを考慮すると、
+重み$w_i$は
+\begin{align}
+    w_i = \frac{a_i}{n^2\{L_{n-1}(a_i)\}^2}
+\end{align}
+
+\paragraph{Gauss-Hermite型公式}
+区間$(-\infty,\infty)$及び重み関数$w(x)=e^{-x^2}$によって特徴づけられる直交多項式は
+Hermite多項式$H_n(x)$である。
+Hermite多項式に対しては$\mu_n=2^n$かつ$\lambda_n=\sqrt{\pi}2^nn!$
+である。
+また、$H'_n(x)=2nH_{n-1}(x)$が成り立つことを考慮すると、
+重み$w_i$は
+\begin{align}
+    w_i = \frac{2^{n-1}(n-1)!\sqrt{\pi}}{n\{H_{n-1}(a_i)\}^2}
+\end{align}
+で与えられる。

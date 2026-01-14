@@ -1,0 +1,541 @@
+\section{平均場近似}
+
+\subsection{Hartree-Fock(HF)方程式}
+\label{sec:HFtheory_nonrela}
+
+\subsubsection{HF方程式の導出}
+本節では、Hartre-Fock(HF)方程式を導出する。
+本節の内容は私の修士論文からの抜粋である。
+
+ハミルトニアン$H$が時間に依存しないとき、
+N個の粒子からなる量子多体系の基底状態について知りたければ、
+N粒子系のエネルギー期待値
+\begin{align}
+    \label{eq:energy_vev}
+    E [ \ket{\Psi} ] = \frac{\bra{\Psi} H \ket{\Psi}}
+    {\bra{\Psi}\ket{\Psi}}
+\end{align}
+を最小にするような$\ket{\Psi}$を求めれば良い。
+ここで、$\ket{\Psi}$はN粒子系の状態ベクトルである。
+この問題は、時間に依存しないSchr\"{o}dinger方程式
+\begin{align}
+    H \ket{\Psi} = E \ket{\Psi}
+\end{align}
+を解くことと等価であり、ハミルトニアン$H$の対角化問題に帰着する。
+しかし、N粒子系のヒルベルト空間の次元は膨大で、
+特別な場合を除いて$H$を厳密に対角化することは事実上不可能である。
+そこで、N粒子のヒルベルト空間の何らかの部分空間を考え、
+その中で系のエネルギー期待値を最小化するという手続きを行う。
+
+以降、第二量子化を用いて議論する。
+1粒子波動関数のある正規直交完全系を$\{\varphi_i(\bm{r})\}$とし、
+それによって定義される消滅演算子を$\{a_i\}$とする。
+今、N体のフェルミオン系を考えるとすると次の反交換関係が成り立つ。
+\begin{align}
+    \{ a_i , a_j \} = \{ a^{\dagger}_i , a^{\dagger}_j \} = 0, ~~~
+    \{ a_i, a^{\dagger}_j \} = \delta_{ij}
+\end{align}
+Hartree-Fock理論では、
+N粒子の基底状態を次のような1つのSlater行列式で近似する。
+\begin{align}
+    \label{eq:slater_det}
+    \ket{\Psi_{\text{HF}}} = \prod_{i=1}^N c^{\dagger}_i \ket{-}
+\end{align}
+ここで、$\ket{-}$は$a_i\ket{-}=0$で定義される真空であり、
+$\{c^{\dagger}_i\}$はユニタリ行列$U$を用いて
+\begin{align}
+    \label{eq:unitary_transf}
+    c^{\dagger}_i = \sum_j D_{ji} a^{\dagger}_j
+\end{align}
+と書ける生成演算子である。
+また、式\eqref{eq:slater_det}におけるN個の生成演算子の選び方については、
+のちにHartree-Fock方程式を導出した際に言及する。
+さて、2体相互作用を含むハミルトニアンは一般に
+\begin{align}
+    H = \sum_{i,j} t_{ij} a^{\dagger}_i a_j + \frac{1}{4} 
+    \sum_{ijkl} v_{ij,kl} a^{\dagger}_i a^{\dagger}_j a_l a_k
+\end{align}
+と書ける。ここで、$v_{ij,kl}$は
+\begin{align}
+    \label{eq:potential}
+    v_{ij,kl} = - v_{ij,lk}
+\end{align}
+を満たすようにとることができる。
+$\ket{\Psi_{\text{HF}}}$によってハミルトニアンの期待値をとると、
+\begin{align}
+    \ev{H}_{\text{HF}} = 
+    \sum_{i,j} t_{ij} \ev{a^{\dagger}_i a_j}_{\text{HF}}
+    + \frac{1}{4} 
+    \sum_{ijkl} v_{ij,kl}
+    \ev{a^{\dagger}_i a^{\dagger}_j a_l a_k}_{\text{HF}}
+\end{align}
+となる。
+ここで、状態\eqref{eq:slater_det}による期待値を
+\begin{align}
+    \bra{\Psi_{\text{HF}}} \cdot \ket{\Psi_{\text{HF}}}
+    = \ev{\cdot}_{\text{HF}}
+\end{align}
+と表している。
+このとき、式\eqref{eq:unitary_transf}の逆変換より
+\begin{align}
+    \ev{a^{\dagger}_i a_j}_{\text{HF}}
+    & = \sum_{k,l} D^*_{ik} D_{jl} \ev{c^{\dagger}_k c_l}_{\text{HF}}
+    \notag \\
+    & = \sum_{p=1}^{N} D^*_{ip} D_{jp}
+\end{align}
+となる。さらにSlater行列式にはWickの定理が成り立つので、
+\begin{align}
+    \label{eq:wick_non_rela}
+    \ev{a^{\dagger}_i a^{\dagger}_j a_l a_k}_{\text{HF}}
+    & = \ev{a^{\dagger}_i a_k}_{\text{HF}}
+    \ev{a^{\dagger}_j a_l}_{\text{HF}}
+    - \ev{a^{\dagger}_i a_l}_{\text{HF}}
+    \ev{a^{\dagger}_j a_k}_{\text{HF}} \notag \\
+    & = \left( \sum_{p=1}^{N} D^*_{ip} D_{kp} \right)
+    \left( \sum_{q=1}^{N} D^*_{jq} D_{lq} \right)
+    - \left( \sum_{p=1}^{N} D^*_{ip} D_{lp} \right)
+    \left( \sum_{q=1}^{N} D^*_{jq} D_{kq} \right)
+\end{align}
+と書ける。
+したがって、式\eqref{eq:potential}を思い出すとエネルギー期待値は
+\begin{align}
+    \label{eq:edf_HF}
+    \ev{H}_{\text{HF}} = 
+    \sum_{i,j} t_{ij} 
+    \left( \sum_{p=1}^{N} D^*_{ip} D_{jp} \right)
+    + \frac{1}{2} 
+    \sum_{ijkl} v_{ij,kl}
+    \left( \sum_{p=1}^{N} D^*_{ip} D_{kp} \right)
+    \left( \sum_{q=1}^{N} D^*_{jq} D_{lq} \right)
+\end{align}
+と計算できる。このエネルギー期待値を最小化するように基底状態$\ket{\Psi_{\text{HF}}}$
+を決定すれば良いわけであるが、それは式\eqref{eq:edf_HF}を最小化するような
+ユニタリ行列$U$を求めることに他ならない。
+すなわち、$U$のユニタリ性$D^{\dagger}U=UD^{\dagger}=\mathbbm{1}$を拘束条件として
+課しながら、$D^{'}_{ij}=D_{ij}+\delta D_{ij}$という微小変化に対して
+\begin{align}
+    \delta \ev{H}_{\text{HF}} = 0
+\end{align}
+となれば良い。この条件から、
+\begin{align}
+    \label{eq:hf_eq}
+    \sum_{k} h_{ik} D_{kj} = \epsilon_{i} D_{ij}
+\end{align}
+という方程式が導かれ、この方程式はHartree-Fock方程式と呼ばれる。
+ただし、1粒子ハミルトニアン$h_{ij}$は
+\begin{align}
+    \label{eq:1p_hamiltonian}
+    h_{ij} = 
+    t_{ij} + 
+    \sum_{kl} v_{ik,lj}
+    \left( \sum_{p=1}^{N} D^*_{kp} D_{lp} \right)
+\end{align}
+と書くことができ、$\epsilon_i$は1粒子エネルギーである。
+1粒子ハミルトニアン$h_{ij}$には
+\eqref{eq:hf_eq}の解である$D_{ij}$の情報が含まれるため、
+この方程式は自己無撞着的に解かれなければならない。
+
+ここで、Slater行列式\eqref{eq:slater_det}を定義する際の
+N個の生成演算子の選び方に立ち返るが、
+これは系のエネルギーが最小になるように、
+Hartree-Fock方程式\eqref{eq:hf_eq}の固有値$\epsilon_i$が
+小さいものから順番に、対応する$c^{\dagger}_i$をN個選べば良い。
+
+\subsubsection{HF方程式の座標表示}
+1粒子ハミルトニアンに\eqref{eq:hf_eq}対して
+右から$D$の逆行列をかけると、
+\begin{align}
+    \label{eq:inv_hf}
+    \sum_{kl} D^*_{ki} h_{kl} D_{kj} = \epsilon_i \delta_{ij}
+\end{align}
+が得られる。
+また、\eqref{eq:1p_hamiltonian}に含まれる
+運動エネルギー項$t_{ij}$およびポテンシャルエネルギー項$v_{ij,kl}$は、
+$\{a_i\}$に関する正規直交完全系$\{\varphi_i(\bm{r})\}$を用いて
+次のように書ける。
+\begin{align}
+    t_{ij} &= \int d^3r \varphi_i^*(\bm{r})
+    \left[-\frac{\hbar^2}{2m}\nabla^2\right]
+    \varphi_j(\bm{r}) \\
+    v_{ij,kl} &= \int d^3r \int d^3r' 
+    \left(\varphi_i^*(\bm{r}) \varphi_j^*(\bm{r}')
+    - \varphi_j^*(\bm{r}) \varphi_i^*(\bm{r}')\right)
+    \notag \\
+    & ~~~~ \times
+    V(\bm{r},\bm{r}') \left(\varphi_l(\bm{r}) \varphi_k(\bm{r}')  
+    - \varphi_k(\bm{r}) \varphi_l(\bm{r}')\right)
+\end{align}
+ここで、新たな1粒子基底$\{\psi_i(\bm{r})\}$を
+\begin{align}
+    \psi_i = \sum_j D_{ji} \varphi_j
+\end{align}
+と定義すると、
+\eqref{eq:inv_hf}の運動項は次のように書ける。
+\begin{align}
+    \label{eq:kin_coord}
+    \sum_{kl} t_{kl} D^*_{ki} D_{lj}
+    = t_{ij} &= \int d^3r \psi_i^*(\bm{r})
+    \left[-\frac{\hbar^2}{2m}\nabla^2\right]
+    \psi_j(\bm{r}) 
+\end{align}
+また、\eqref{eq:inv_hf}のポテンシャル項は次のように書ける。
+\begin{align}
+    \label{eq:pot_coord}
+    \frac{1}{4} \sum_{klmn} v_{mk,ln} 
+    \left( \sum_{p=1}^{N} D^*_{kp} D_{lp} \right)
+    D^*_{mi} D_{nj}
+    &= \frac{1}{4} \sum_{p=1}^{N} \int d^3r \int d^3r'
+    \left(\psi_i^*(\bm{r}) \psi_p^*(\bm{r}')
+    - \psi_p^*(\bm{r}) \psi_i^*(\bm{r}')\right)
+    \notag \\
+    & ~~~~ \times V(\bm{r},\bm{r}') \left( \psi_j(\bm{r}) \psi_p(\bm{r}')
+    - \psi_p(\bm{r}) \psi_j(\bm{r}') \right)
+    \notag \\
+    &= \frac{1}{2} \int d^3r \psi^*_i(\bm{r}) \left[
+    \int d^3r' V(\bm{r},\bm{r}') \rho(\bm{r}') \psi_j(\bm{r}) \right.
+    \notag \\ & \left. ~~~~~~~~
+    - \sum_{p=0}^{N} \int d^3r' \psi^*_p(\bm{r}') \psi_j(\bm{r}')
+    \psi_p(\bm{r})
+    \right]
+\end{align}
+ただし、系の密度分布$\rho(\bm{r})$を
+\begin{align}
+    \rho(\bm{r}) = \sum_{p=0}^N \psi^*_p(\bm{r}) \psi_p(\bm{r})
+\end{align}
+とおいた。
+ここで、線形演算子$\hat{h}$を
+\begin{align}
+    \hat{h} \psi_i{\bm{r}} = 
+    \left[-\frac{\hbar^2}{2m}\nabla^2 + \frac{1}{2}
+    \int d^3r' V(\bm{r},\bm{r}') \rho(\bm{r}')\right] \psi_i(\bm{r})
+    - \frac{1}{2} \sum_{p=0}^{N} \int d^3r' \psi^*_p(\bm{r}') 
+    \psi_i(\bm{r}') \psi_p(\bm{r})
+\end{align}
+と定義すると、式\eqref{eq:kin_coord}および式\eqref{eq:pot_coord}から
+式\eqref{eq:inv_hf}は
+\begin{align}
+    \int d^3r \psi^*_i(\bm{r}) \hat{h} \psi_j(\bm{r})
+    = \epsilon_i \delta_{ij}
+\end{align}
+となる。
+そのため、$\{\psi_i\}$が直交完全基底であることから
+\begin{align}
+    \hat{h} \psi_i(\bm{r}) = \epsilon_i \psi_i(\bm{r})
+\end{align}
+が得られる。
+これがHF方程式の座標表示である。
+
+
+\subsection{Hartree-Fock-Bogoliubov方程式}
+本説では、Hartree-Fock-Bogoliubov(HFB)方程式を導出する。
+これは対相関を考慮した平均場理論の拡張である。
+
+まず、次のようなBogoliubov準粒子を考える。
+\begin{subequations}
+\label{eq:Bogo_trnsfm}
+\begin{align}
+    \beta_i &= U^*_{ji} a_i 
+    + V^*_{ji} a^{\dagger}_i \\
+    \beta^{\dagger}_i &= U_{ji} a^{\dagger}_j 
+    + V_{ji} a_j
+\end{align}
+\end{subequations}
+これは次のように書き直せる。
+\begin{align}
+\label{eq:Bogo_trnsfm2}
+    \left(\begin{array}{c}
+        \beta \\ \beta^{\dagger}
+    \end{array}\right)
+    =\left(\begin{array}{cc}
+        U^{\dagger} & V^{\dagger} \\ 
+        V^{T} & U^{T}
+    \end{array}\right)
+    \left(\begin{array}{c}
+        a \\ a^{\dagger}
+    \end{array}\right)
+    = W^{\dagger}
+    \left(\begin{array}{c}
+        a \\ a^{\dagger}
+    \end{array}\right)
+\end{align}
+ただし、
+\begin{align}
+    W = \left(\begin{array}{cc}
+        U & V^* \\ 
+        V & U^*
+    \end{array}\right)
+\end{align}
+とおいた。
+このとき、Bogoliubov準粒子$\{\beta_i\}$が
+フェルミオンの反交換関係
+\begin{align}
+    \{\beta_i,\beta_j\}=\{\beta^{\dagger}_i,\beta^{\dagger}_j\}=0, 
+    ~~~ \{\beta_i,\beta^{\dagger}_j\}=\delta_{ij}
+\end{align}
+を満たすには、$W$がユニタリ行列であれば良い。
+つまり、行列$U,V$の間には次の関係式が成り立つ。
+\begin{subequations}
+\label{eq:Bogo_const}
+\begin{align}
+    \label{eq:Bogo_const_1}
+    U^{\dagger}U + V^{\dagger}V = 1 \\
+    \label{eq:Bogo_const_2}
+    UU^{\dagger} + V^*V^T = 1 \\
+    \label{eq:Bogo_const_3}
+    U^TV + V^TU = 0 \\
+    \label{eq:Bogo_const_4}
+    UV^{\dagger} + V^*U^T = 0
+\end{align}
+\end{subequations}
+式\eqref{eq:Bogo_trnsfm}が成り立つとき
+式\eqref{eq:unitary_transf}ののような変換を
+Bogoliubov変換と呼ぶ。
+また、行列$W$に関して、次の定理が成り立つ。
+\begin{mybox}[title=Bloch-Messiahの定理]
+    $W$はユニタリ行列$C,D$を用いて次のように分解できる。
+    \begin{align}
+    \label{eq:BM_thm}
+        W = \left(\begin{array}{cc}
+            D&0\\0&D^*
+        \end{array}\right)
+        \left(\begin{array}{cc}
+            \tilde{U}&\tilde{V}\\
+            \tilde{V}&\tilde{U}
+        \end{array}\right)
+        \left(\begin{array}{cc}
+            C&0\\0&C^*
+        \end{array}\right)
+    \end{align}
+    ここで、$\tilde{U},\tilde{V}$は
+    次のようなブロック対角構造を持つ行列
+    である($u_k,v_k$は実数)。
+    \begin{subequations}
+    \begin{align}
+        \tilde{U} &=
+        \begin{pmatrix}
+        0 & & & & & & & & \\
+        & \ddots & & & & & & & \\
+        & & 0 & & & & & \\
+        & & & \boxed{\begin{matrix} u_1 & 0 \\
+        0 & u_1 \end{matrix}} & & & \\
+        & & & & \ddots & & & & \\
+        & & & & & \boxed{\begin{matrix} u_n & 0 \\
+        0 & u_n \end{matrix}} & & & \\
+        & & & & & & 1 & & \\
+        & & & & & & & \ddots & \\
+        & & & & & & & & 1
+        \end{pmatrix} \\
+        \tilde{V} &=
+        \begin{pmatrix}
+        1 & & & & & & & & \\
+        & \ddots & & & & & & & \\
+        & & 1 & & & & & & \\
+        & & & \boxed{\begin{matrix} 0 & v_1 \\ 
+        -v_1 & 0\end{matrix}} & & & \\
+        & & & & \ddots & & & & \\
+        & & & & & \boxed{\begin{matrix} 0 & v_n \\
+        -v_n & 0 \end{matrix}} & & & \\
+        & & & & & & 0 & & \\
+        & & & & & & & \ddots & \\
+        & & & & & & & & 0
+        \end{pmatrix}
+    \end{align}
+    \end{subequations}
+\end{mybox}
+したがって、Bogoliubov変換は次の3つのユニタリ行列変換に
+分解される。
+\begin{itemize}
+    \item $D$は生成演算子と消滅演算子を混ぜずに、
+    単に1粒子基底を$\{a_i\}\rightarrow\{c_i\}$
+    に変換する。
+    \item $\tilde{U},\tilde{V}$は
+    $\{c_i\}\rightarrow\{\alpha_i\}$
+    という変換でBogoliubov準粒子の1粒子基底を生成する。
+    \item $C$はBogoliubov準粒子のユニタリ
+    $\{\alpha_i\}\rightarrow\{\beta_i\}$
+    である。
+\end{itemize}
+また、Bloch-Messiahの定理\eqref{eq:BM_thm}より
+\begin{align}
+    U = D\tilde{U}C, ~~~~
+    V = D^*\tilde{V}C
+\end{align}
+が成り立つ。
+
+Bogoliubov準粒子$\{\beta_i\}$についての真空を
+$\ket{\Phi}_{\text{HFB}}$と定義する。
+すなわち、
+\begin{align}
+    \beta_i \ket{\Phi}_{\text{HFB}} = 0
+\end{align}
+が成り立つ。また、演算子$\mathcal{O}$を
+$\ket{\Phi}_{\text{HFB}}$で挟んだ期待値を
+$\ev{\mathcal{O}}_{\text{HFB}}$と書くことにする。
+基底状態を計算するためには、系のハミルトニアン
+\begin{align}
+    H = \sum_{i,j} t_{ij} a^{\dagger}_i a_j + \frac{1}{4} 
+    \sum_{ijkl} v_{ij,kl} a^{\dagger}_i a^{\dagger}_j a_l a_k
+\end{align}
+の期待値を最小化するような
+Bogoliubov変換$\{U_{ij},V_{ij}\}$を求めたい。
+ここで、密度行列$\rho_{ij}$およびペアリング密度行列$\kappa_{ij}$
+を次のように定義する。
+\begin{align}
+    \rho_{ij} &= \ev{a^{\dagger}_j a_i}_{\text{HFB}} \\
+    \kappa_{ij} &= \ev{a_j a_i}_{\text{HFB}} 
+\end{align}
+このとき、$\rho_{ij}$はエルミート行列であり、
+$\kappa_{ij}$は反対称行列である。
+Bogoliubov逆変換より
+\begin{subequations}
+\begin{align}
+    a_i &= U_{ij} \beta_{j} + V^*_{ij} \beta^{\dagger}_{j} \\
+    a^{\dagger}_i &= V_{ij} \beta_{j} + U^*_{ij} \beta^{\dagger}_{j}
+\end{align}
+\end{subequations}
+であるから、
+$\rho_{ij}$および$\kappa_{ij}$の具体的な形は
+\begin{align}
+    \rho_{ij}  &= \ev{a^{\dagger}_ja_j}_{\text{HFB}}
+    \notag \\
+    &= \ev{\left(V_{jk} \beta_{k} + U^*_{jk} \beta^{\dagger}_{k}\right)
+    \left(U_{il} \beta_{l} + V^*_{il} \beta^{\dagger}_{l}\right)
+    }_{\text{HFB}} \notag \\
+    &= V_{jk} V^*_{il}
+    \ev{\beta_{k} \beta^{\dagger}_{l}}_{\text{HFB}} \notag \\
+    &= V_{jk} V^*_{ik} \\
+    \kappa_{ij} &= \ev{a_ja_i}_{\text{HFB}}
+    \notag \\
+    &= \ev{\left(U_{jk} \beta_{k} + V^*_{jk} \beta^{\dagger}_{k}\right)
+    \left(U_{il} \beta_{l} + V^*_{il} \beta^{\dagger}_{l}\right)
+    }_{\text{HFB}} \notag \\
+    &= U_{jk} V^*_{il}
+    \ev{\beta_{k} \beta^{\dagger}_{l}}_{\text{HFB}}
+    \notag \\
+    &= U_{jk} V^*_{ik}
+\end{align}
+となる。
+したがって、に関する拘束条件\eqref{eq:Bogo_const}も
+考慮すると
+\begin{align}
+    \rho &= V^*V^{T} = 1 - UU^{\dagger}
+    = D\tilde{V}^2 D^{\dagger} \\
+    \kappa &= V^*U^{T} = - UV^{\dagger}
+    = D\tilde{U}\tilde{V} D^{T}
+\end{align}
+と表せる。
+ここで注意するべき点として、1粒子規定に関して始めから$\{c_i\}$を用いていれば、
+すなわち$a_i=c_i$とおいていれば、
+$D=1$であり、密度行列は対角的となる。
+
+ハミルトニアンの期待値は
+\begin{align}
+    \ev{H}_{\text{HFB}} &= 
+    \sum_{i,j} t_{ij} \ev{a^{\dagger}_i a_j}_{\text{HFB}}
+    + \frac{1}{4} \sum_{ijkl} v_{ij,kl} 
+    \ev{a^{\dagger}_ia^{\dagger}_j a_la_k}_{\text{HFB}}
+\end{align}
+と書ける。
+一般化されたWickの定理より
+\begin{align}
+    \ev{a^{\dagger}_i a^{\dagger}_j a_l a_k}_{\text{HFB}} 
+    &= \ev{a^{\dagger}_i a_k}_{\text{HFB}} 
+    \ev{a^{\dagger}_j a_l}_{\text{HFB}}
+    - \ev{a^{\dagger}_i a_l}_{\text{HFB}} 
+    \ev{a^{\dagger}_j a_k}_{\text{HFB}}
+    + \ev{a^{\dagger}_i a^{\dagger}_j}_{\text{HFB}}
+    \ev{a_l a_k}_{\text{HFB}} 
+    \notag \\
+    &= \rho_{ki} \rho_{lj} - \rho_{li} \rho_{kj}
+    + \kappa^*_{ji} \kappa_{kl}
+\end{align}
+であるから、$v_{ij,kl}$の反対称性に注意すると
+\begin{align}
+    \ev{H}_{\text{HFB}} &= 
+    \sum_{i,j} t_{ij} \rho_{ij}
+    + \frac{1}{2} \sum_{ijkl} v_{ij,kl} \rho_{ki} \rho_{ji}
+    + \frac{1}{4} \sum_{ijkl} v_{ij,kl} \kappa^*_{ji} \kappa_{kl}
+\end{align}
+が得られる。
+これを、拘束条件\eqref{eq:Bogo_const}の元で最小にするような$U,V$を求めれば良い。
+%今、$U_{ij}\rightarrow U_{ij}+\delta U_{ij},
+%V_{ij}\rightarrow V_{ij}+\delta V_{ij}$
+%という微小変化を加えるとすると、
+%$U,V$に関する拘束条件\eqref{eq:Bogo_const_2},
+%\eqref{eq:Bogo_const_3},\eqref{eq:Bogo_const_4}から
+%\begin{subequations}
+%\begin{align}
+%    (U_{ik}+\delta U_{ik})
+%    (U^*_{jk}+\delta U^*_{jk})
+%    + (V^*_{ik}+\delta V^*_{ik})
+%    (V_{jk}+\delta V_{jk})
+%    =1
+%    \\
+%    (U_{ki}+\delta U_{ki})
+%    (V_{kj}+\delta V_{kj})
+%    +(V_{ki}+\delta V_{ki})
+%    (U_{kj}+\delta U_{kj})
+%    =0
+%    \\
+%    (U_{ik}+\delta U_{ik})
+%    (V^*_{jk}+\delta V^*_{jk})
+%    + (V^*_{ik}+\delta V^*_{ik})
+%    (U_{jk}+\delta U_{jk})
+%    =0
+%\end{align}
+%\end{subequations}
+%である。
+%これを整理すると、
+%\begin{subequations}
+%\begin{align}
+%    U^*_{jk}\delta U_{ik}
+%    +U_{ik}\delta U^*_{jk}
+%    +V^*_{ik}\delta V_{jk}
+%    +V_{jk}\delta V^*_{ik}
+%    =0
+%    \\
+%    V_{kj}\delta U_{ki}
+%    +U_{ki}\delta V_{kj}
+%    +V_{ki}\delta U_{kj} 
+%    +U_{kj}\delta V_{ki}
+%    =0
+%    \\
+%    V^*_{kj}\delta U_{ik}
+%    +U_{ik}\delta V^*_{kj}
+%    +V^*_{ik}\delta U_{jk}
+%    +U_{jk}\delta V^*_{ik}
+%    =0
+%\end{align}
+%\end{subequations}
+\begin{subequations}
+\begin{align}
+    \frac{\delta\rho_{kl}}{\delta U^*_{ij}}
+    &= - \delta_{ik} U_{lj} \\
+    \frac{\delta\rho_{kl}}{\delta V^*_{ij}}
+    &= \delta_{il} V_{kj} \\
+    \frac{\delta\kappa^*_{kl}}{\delta U^*_{ij}}
+    &= \delta_{ik} V_{lj} \\
+    \frac{\delta\kappa_{kl}}{\delta V^*_{ij}}
+    &= \delta_{ik} U_{lj}
+\end{align}
+\end{subequations}
+であるから、
+\begin{subequations}
+\begin{align}
+    \frac{\delta\ev{H}_{\text{HFB}}}{\delta U^*_{ij}}
+    &= - \sum_{k} t_{ik} U_{kj}
+    - \sum_{klp} v_{ik,lp} \rho_{kp} U_{lj}
+    - \frac{1}{4} \sum_{klp} v_{ik,lp} \kappa_{lp} V_{kj}
+    \\
+    \frac{\delta\ev{H}_{\text{HFB}}}{\delta V^*_{ij}}
+    &= \sum_{k} t_{ki} V_{kj}
+    + \sum_{klp} v_{kl,ip} \rho_{lp} V_{kj}
+    +\frac{1}{4} \sum_{klp} v_{kl,pi} \kappa^*_{kl} U_{pj}
+\end{align}
+\end{subequations}
+が得られる。
+ここで、ペアリングギャップ$\Delta_{ij}$と
+1粒子ハミルトニアン$h_{ij}$を
+\begin{align}
+    \Delta_{ij} = 
+\end{align}

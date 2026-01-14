@@ -1,0 +1,155 @@
+\documentclass[11pt]{ltjsarticle}
+
+\usepackage{multicol}
+
+%文字の位置指定
+\usepackage[margin=20mm]{geometry}
+%インデント
+\usepackage{indentfirst}
+
+\usepackage{url}
+\usepackage{comment}
+\usepackage{makeidx}
+\usepackage{fix-cm}
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{threeparttable}
+\usepackage{enumerate}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{caption}
+\usepackage{mhchem}
+\usepackage{slashed}
+\usepackage{bbm}
+\captionsetup{font=md,labelfont=md}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,       % trueにすると枠ではなく文字に色が付く
+    linkcolor=blue,        % 内部リンクの色（目次、参照など）
+    citecolor=green,       % 参考文献のリンクの色
+    urlcolor=magenta,      % URLのリンクの色
+    breaklinks=true,       % URLが長くなったときに自動で改行する
+}
+
+\usepackage{graphicx}
+\usepackage{hhline}
+\usepackage{multicol}
+\usepackage{cite}
+\usepackage{tabularx}
+
+\def\slash#1{\hspace{-.3em}\not\!#1}
+
+\usepackage{xcolor}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\usepackage{chngcntr}
+\numberwithin{equation}{subsection}
+\numberwithin{figure}{subsection}
+\numberwithin{table}{subsection}
+
+\usepackage{framed}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+% 色の定義（もしあれば）
+\definecolor{myblue}{RGB}{230,240,255}
+\definecolor{myborderblue}{RGB}{100,150,200}
+
+\newtcolorbox{mybox}[1][]{ % #1はオプション引数用
+    colback=white,      % 背景色 (緑を5%混ぜた白)
+    colframe=black,    % 枠線の色 (緑を75%混ぜた黒)
+    boxsep=5pt,                 % 枠線と内容の間隔
+    arc=3mm,                    % 角の丸み (例: 5mm)
+    boxrule=1pt,                % 枠線の太さ
+    left skip=0pt, right skip=0pt, % ボックスの左右の余白（ページ全体を使うなら0pt）
+    #1 % オプション引数を適用
+}
+
+
+
+
+\begin{document}
+\title{相対論的Hartree-Fock法に関するあれこれ}
+\author{橘 刀生}
+\date{更新日 : \today}
+\maketitle
+
+相対論的Hartree-Fock法を使って、
+いつでも誰でもどんな原子核でも計算ができるように、ここにその全てを記します。
+とりあえずrelativistic point-coupling modelに基づいた計算をしていくけど、
+途中でmeson exchange modelの計算もするかも。
+
+ここでは、ガンマ行列のDirac表示:
+\begin{align}
+    \gamma^{0} = \left(
+    \begin{array}{cc}
+        1&0\\
+        0&-1
+    \end{array}\right),
+    ~~~~
+    \gamma^{i} = \left(
+    \begin{array}{cc}
+        0 & \sigma_{i} \\
+        -\sigma_{i}&0
+    \end{array}\right)
+    \notag
+\end{align}
+を用いる。
+このとき、$\gamma_5$と
+$\sigma^{\mu\nu}=\frac{i}{2}[\gamma^{\mu},\gamma^{\nu}]$
+は
+\begin{align}
+    \gamma_{5} = \left(
+    \begin{array}{cc}
+        0&1\\
+        1&0
+    \end{array}\right),
+    ~~
+    \sigma^{0i} = \left(
+    \begin{array}{cc}
+        0 & i\sigma_{i} \\
+        i\sigma_{i}&0
+    \end{array}\right),
+    ~~
+    \sigma^{ij} = \epsilon_{ijk} \left(
+    \begin{array}{cc}
+        \sigma_{k} & 0 \\
+        0 & \sigma_{k}
+    \end{array}\right)
+    \notag
+\end{align}
+と表される。
+
+また、ここではミンコフスキー計量として
+\begin{align}
+    \eta^{\mu\nu} = \left(
+    \begin{array}{cccc}
+        1&0&0&0\\
+        0&-1&0&0\\
+        0&0&-1&0\\
+        0&0&0&-1
+    \end{array}
+    \right)
+\end{align}
+を用いる。
+
+\input{section_1}
+
+\clearpage
+
+\appendix
+
+\input{appendix_A.tex}
+
+\input{appendix_B.tex}
+
+\input{appendix_C.tex}
+
+\clearpage
+
+\bibliographystyle{myplain}
+\bibliography{RHF}
+
+\end{document}

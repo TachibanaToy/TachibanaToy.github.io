@@ -1,0 +1,934 @@
+\section{Relativistic point-coupling model}
+
+\subsection{平均場近似とHF方程式の導出}
+\red{このパートは雑に書いてるから、後で書き直そうね。}
+
+ひとまず、用いるラグランジアンは
+\begin{align}
+    \mathcal{L} = \mathcal{L}^{\text{free}}
+    + \mathcal{L}^{\text{4f}} + \mathcal{L}^{\text{der}}
+    + \mathcal{L}^{\text{em}}
+\end{align}
+である。
+$\mathcal{L}^{\text{free}}$は自由フェルミオン項
+\begin{align}
+    \mathcal{L}^{\text{free}} = 
+    \bar{\psi}(x) (i\slash{p}-M) \psi(x)
+\end{align}
+であり、$\mathcal{L}^{\text{4f}}$はフェルミオンの接触相互作用項
+\begin{align}
+    \mathcal{L}^{\text{4f}} = 
+    &-\frac{1}{2}\alpha_S
+    \left(\bar{\psi}(x)\psi(x)\right)^2
+    -\frac{1}{2}\alpha_V
+    \left(\bar{\psi}(x)\vec{\tau}\psi(x)\right)^2
+    \notag \\
+    &-\frac{1}{2}\alpha_V
+    \left(\bar{\psi}(x)\gamma^{\mu}\psi(x)\right)^2
+    --\frac{1}{2}\alpha_V
+    (\bar{\psi}(x)\vec{\tau}\gamma^{\mu}\psi(x))^2
+\end{align}
+
+何んやかんやあって、EDFは
+\begin{align}
+    E[\rho(\bm{x})] = \int d^3x \left[
+    \sum_{\alpha\beta}
+    \psi^{\dagger}_{\alpha}(\bm{x}) (\bm{p}\cdot\bm{\alpha} + M\beta)
+    \psi_{\beta}(\bm{x}) \rho_{\alpha\beta}
+    + \frac{1}{2} \sum_{i} \alpha_i \left( 
+    \sum_{\alpha\beta} \psi^{\dagger}_{\alpha}(\bm{x})
+    (\mathcal{O}\Gamma)_i \psi_{\beta}(\bm{x}) \rho_{\alpha\beta}
+    \right)^2
+    \right]
+\end{align}
+したがって、1粒子ハミルトニアン$h$は
+\begin{align}
+    h_{\alpha\alpha'} = \int d^3x \left[
+    \psi^{\dagger}_{\alpha}(\bm{x}) (\bm{p}\cdot\bm{\alpha} + M\beta)
+    \psi_{\alpha'}(\bm{x})
+    + \sum_{i} \alpha_i \left( 
+    \sum_{\beta\beta'} \psi^{\dagger}_{\beta}(\bm{x})
+    (\mathcal{O}\Gamma)_i \psi_{\beta'}(\bm{x}) \rho_{\beta\beta'}
+    \right)
+    \psi^{\dagger}_{\alpha}(\bm{x})
+    (\mathcal{O}\Gamma)_i \psi_{\alpha'}(\bm{x}) \right]
+\end{align}
+
+\subsection{The Spherically Symmetric Case}
+系が球対称性を持つとき、核子の波動関数の基底は
+全角運動量でラベルするのが便利である。
+つまり、$\alpha=\{i,l,j,m\}$となる。
+ここで、$l$は軌道角運動量量子数、$j$は全角運動量量子数、
+$m$は磁気量子数をそれぞれ表しており、
+$i$は残りの必要な添字を包括している。
+系の球対称性から、密度行列$\rho$次のようなブロック対角構造になっている。
+\begin{align}
+    \rho_{\alpha,\alpha'} = 
+    \rho^{(lj)}_{ii'} \delta_{ll'} \delta_{jj'} \delta_{mm'} 
+\end{align}
+そのため、1粒子ハミルトニアン$h$も同様のブロック構造を持つ。
+\begin{align}
+    h_{\alpha,\alpha'} = 
+    h^{(lj)}_{ii'} \delta_{ll'} \delta_{jj'} \delta_{mm'} 
+\end{align}
+また、\ref{subsec}節から1粒子基底は次のような形にとると良い。
+\begin{align}
+    \psi^{(f)}_{nljm} = \left(
+    \begin{array}{c}
+        R_{nl}(r) \mathcal{Y}_{ljm}(\Omega) \\
+        0
+    \end{array} \right), ~~~~
+    \psi^{(g)}_{nljm} = \left(
+    \begin{array}{c}
+        0 \\
+        iR_{n\bar{l}}(r) \mathcal{Y}_{\bar{l}jm}(\Omega)
+    \end{array} \right)
+\end{align}
+ただし、$R_{nl}(r)$は3次元調和振動子基底であり、
+その定義は\ref{subsec:3d_HO}を参照してほしい。
+また、$\mathcal{Y}_{ljm}(\Omega)$は
+\begin{align}
+    \mathcal{Y}_{ljm}(\Omega) = \sum_{l_z,s_z}
+    \ev{l,l_z;1/2,s_z|j,m} Y_{ll_z}(\Omega) \chi_{s_z}
+\end{align}
+で定義される。
+ここで、$Y_{ll_z}(\Omega)$は球面調和関数であり、
+$\ev{l,l_z;1/2,s_z|j,m}$はClebsch-Gordan(CG)係数である。
+また、、$\chi_{s_z}$はスピンを表す2成分スピノルであり、
+\begin{align}
+    \chi_{s_z=1/2} = \left(
+    \begin{array}{c}
+        1 \\ 0
+    \end{array} \right), ~~~~
+    \chi_{s_z=-1/2} = \left(
+    \begin{array}{c}
+        0 \\ 1
+    \end{array} \right)
+\end{align}
+と定義する。
+$\bar{l}$は$l=j\pm1/2$に対して$\bar{l}=j\mp1/2$である。
+このとき、$\mathcal{Y}_{ljm}(\Omega)$に関して次の関係式が成り立つ。
+\begin{mybox}[title=重要な公式]
+\begin{align}
+    \label{eq:l_to_lbar}
+    &\mathcal{Y}_{\bar{l}jm}(\Omega) =
+    \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)\\
+    \label{eq:un1}
+    &\sum_{m=-j}^{j} \mathcal{Y}^{\dagger}_{ljm}(\Omega)
+    \mathcal{Y}_{ljm}(\Omega)
+    = \frac{2j+1}{4\pi} \\
+    \label{eq:un2}
+    &\sum_{m=-j}^{j} \mathcal{Y}^{\dagger}_{ljm}(\Omega)
+    \mathcal{Y}_{\bar{l}jm}(\Omega) = 0
+\end{align}
+\end{mybox}
+\begin{leftbar}
+\begin{flushleft}
+(証明) \\
+まず、式\eqref{eq:l_to_lbar}を示す。
+合成角運動量演算子$\hat{J}_i=\hat{l}_i+1/2\sigma_i$に関して、
+\begin{align*}
+    \left[\hat{J}_i,\frac{\bm{r}\cdot\bm{\sigma}}{r}\right] 
+    &= \left[\hat{l}_i,\frac{r_j}{r}\right] \sigma_j
+    + \frac{1}{2}\left[\sigma_i,\sigma_j\right] \frac{r_j}{r} \\
+    &= -i \epsilon_{ilm}\left[r_l\partial_m,\frac{r_j}{r}\right] \sigma_j
+    + i\epsilon_{ijk} \sigma_k \frac{r_j}{r} \\
+    &= -i \epsilon_{ilm} r_l 
+    \left(-\frac{r_mr_j}{r^3} + \frac{1}{r}\delta_{mj}\right) \sigma_j
+    + i\epsilon_{ijk} \sigma_k \frac{r_j}{r} \\
+    &= -i \epsilon_{ilj} r_l \sigma_j
+    + i\epsilon_{ijk} \sigma_k \frac{r_j}{r} \\
+    &= 0
+\end{align*}
+となる。
+また、このことから$\left[\hat{J}^2,(\bm{r}\cdot\bm{\sigma})/r\right] = 0$
+であることも直ちにわかる。
+したがって、
+\begin{align*}
+    \hat{J}^2 \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+    &= j(j+1) \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+    \\
+    \hat{J}_z \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+    &= m \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+\end{align*}
+が成り立つ。
+ここで、$(\bm{r}\cdot\bm{\sigma})/r\mathcal{Y}_{ljm}(\Omega)$の
+パリティを調べて見ると、$\bm{r}\rightarrow-\bm{r}$としたとき、
+\begin{align*}
+    \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+    \rightarrow
+    - (-1)^l
+    \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+\end{align*}
+となるため、$\mathcal{Y}_{ljm}(\Omega)$と反対のパリティーを持つことがわかる。
+これを満たすのは
+\begin{align*}
+    \frac{\bm{r}\cdot\bm{\sigma}}{r} \mathcal{Y}_{ljm}(\Omega)
+    = c \mathcal{Y}_{\bar{l}jm}(\Omega)
+\end{align*}
+となるときだけである。
+$c$は何らかの定数であるが、
+\begin{align*}
+    \left(\frac{\bm{r}\cdot\bm{\sigma}}{r}\right)^2=1
+\end{align*}
+であることからある位相差を除いて式\eqref{eq:l_to_lbar}が成り立つことがわかる。
+(実際には、詳細な計算から$c=1$であることがわかるが、ここでは省略する。)
+
+次に、式\eqref{eq:un1}および式\eqref{eq:un2}を示す。ここで、
+\begin{align*}
+    S(\Omega) &=
+    \sum_{m=-j}^{j} Y^{\dagger}_{ljm}(\Omega)Y_{l'jm}(\Omega)
+\end{align*}
+とおく。
+$S(\Omega)$は磁気量子数の添字に関して和がとられており、
+$m$を取りかえるユニタリ変換に関して不変である。
+したがって、$S(\Omega)$は3次元回転による座標変換(と同時にスピンも回す変換)
+に関して不変であり、$\Omega$に依存しない。
+そのため、上式の両辺を角度積分してやると、
+\begin{align*}
+    4\pi S &= (2j+1) \delta_{ll'}
+\end{align*}
+なり、式\eqref{eq:un1},\eqref{eq:un2}が得られる。
+\end{flushleft}
+\end{leftbar}
+
+この節ではすなわち、$\alpha=\{q,n,l,j,m\}$であるとする。
+ただし、$q$は$f,g$のどちらかを表す添字である。
+この基底を用いてEDFを書き換えることを目指す。
+まず運動項を微分項と質量項に分けると、微分項の方は
+\begin{align}
+    \sum_{\alpha\alpha'}
+    \int d^3x\psi^{\dagger}_{\alpha}(\bm{x}) 
+    (\bm{p}\cdot\bm{\alpha}) \psi_{\alpha'}(\bm{x})
+    \rho_{\alpha\alpha'}
+    &= \sum_{nn',qq',ljm}
+    \int d^3x \psi^{(q)\dagger}_{nljm}(\bm{x}) 
+    \left( \begin{array}{cc}
+        0&-i\nabla\cdot\bm{\sigma}\\
+        -i\nabla\cdot\bm{\sigma}&0
+    \end{array} \right)
+    \psi^{(q')}_{n'ljm}(\bm{x})
+    \rho^{(lj)}_{qq',nn'}
+\end{align}
+となる。
+ここで、
+\begin{align}
+    \nabla\cdot\bm{\sigma} &=
+    \left(\frac{\bm{r}\cdot\bm{\sigma}}{r}\right)^2
+    \times \nabla\cdot\bm{\sigma}
+    \notag \\
+    &= \frac{\bm{r}\cdot\bm{\sigma}}{r^2}
+    \times \left(\bm{r}\cdot\bm{\sigma}\right)
+    \left(\nabla\cdot\bm{\sigma}\right)
+    \notag \\
+    &= \frac{\bm{r}\cdot\bm{\sigma}}{r^2}
+    \left[ \bm{r}\cdot\nabla 
+    + i(\bm{r}\times\nabla)\cdot\bm{\sigma} \right]
+    \notag \\
+    &= \frac{\bm{r}\cdot\bm{\sigma}}{r^2}
+    \left[ r\frac{\partial}{\partial r} - 2\bm{l}\cdot\bm{s} \right]
+\end{align}
+であることから、
+\begin{align}
+    \psi^{(q)\dagger}_{nljm}(\bm{x}) 
+    \left( \begin{array}{cc}
+        0&-i\nabla\cdot\bm{\sigma}\\
+        -i\nabla\cdot\bm{\sigma}&0
+    \end{array} \right)
+    \psi^{(q')}_{n'ljm}(\bm{x})
+    &= \left\{\begin{array}{ll}
+        R_{nl}
+        \mathcal{Y}^{\dagger}_{ljm}
+        \left(\nabla\cdot\bm{\sigma}\right)
+        R_{n'\bar{l}}
+        \mathcal{Y}^{\dagger}_{\bar{l}jm}
+        & (q = f, ~~ q' = g) \\
+        - R_{n\bar{l}}
+        \mathcal{Y}^{\dagger}_{\bar{l}jm}
+        \left(\nabla\cdot\bm{\sigma}\right)
+        R_{n'l}
+        \mathcal{Y}^{\dagger}_{ljm}
+        & (q = g, ~~ q' = f)
+    \end{array}\right. \notag \\
+    &= \left\{\begin{array}{ll}
+        R_{nl} 
+        \left[ \frac{\partial}{\partial r} - \frac{\bar{\kappa}}{r} \right]
+        R_{n'\bar{l}}
+        \mathcal{Y}^{\dagger}_{ljm}
+        \frac{\bm{r}\cdot\bm{\sigma}}{r}
+        \mathcal{Y}^{\dagger}_{\bar{l}jm}
+        & (q = f, ~~ q' = g) \\
+        - R_{n\bar{l}}
+        \left[ \frac{\partial}{\partial r} - \frac{\kappa}{r} \right]
+        R_{n'l}
+        \mathcal{Y}^{\dagger}_{\bar{l}jm}
+        \frac{\bm{r}\cdot\bm{\sigma}}{r}
+        \mathcal{Y}^{\dagger}_{ljm}
+        & (q = g, ~~ q' = f)
+    \end{array}\right.
+\end{align}
+となる。
+式\eqref{eq:l_to_lbar}を思い出すと、
+球面調和関数の直交性から
+\begin{align}
+    \int d^3x\psi^{(q)\dagger}_{nljm}(\bm{x}) 
+    (\bm{p}\cdot\bm{\alpha}) \psi^{(q')}_{n'ljm}(\bm{x})
+    &=  \left\{\begin{array}{ll}
+        \int dr r^2 R_{nl} 
+        \left[ \frac{\partial}{\partial r} - \frac{\bar{\kappa}}{r} \right]
+        R_{n'\bar{l}} & (q = f, ~~ q' = g) \\
+        - \int dr r^2 R_{n\bar{l}}
+        \left[ \frac{\partial}{\partial r} - \frac{\kappa}{r} \right]
+        R_{n'l} & (q = g, ~~ q' = f)
+    \end{array}\right. \notag \\
+    & = \left\{\begin{array}{ll}
+        B_{nn'} & (q = f, ~~ q' = g) \\
+        B_{n'n} & (q = g, ~~ q' = f)
+    \end{array}\right.
+\end{align}
+ここで、
+\begin{align}
+    B_{nn'} &= \int_{0}^{\infty} dr r^2 R_{nl} 
+    \left[ \frac{\partial}{\partial r} - \frac{\bar{\kappa}}{r} \right]
+    R_{n'\bar{l}}
+\end{align}
+とおいた\footnote{$B_{n'n} = - \int_{0}^{\infty} dr r^2 R_{n\bar{l}}
+\left[ \frac{\partial}{\partial r} - \frac{\kappa}{r} \right]
+R_{n'l}$となること、すなわちgfブロックの行列がfgブロックの転置行列になることは
+式\eqref{eq:matrix_B}から簡単に確かめられる。
+もちろん、$-i\nabla\cdot\bm{\sigma}$のエルミート性からこれは自明である。}。
+$R_{nl}(r)$の定義式を用いてもう少し計算を進めると、
+\begin{align}
+    B_{nn'} = b_0^{-3} N_{nl} N_{n'\bar{l}}
+    \int_{0}^{\infty} r^2dr \xi^{\frac{l}{2}}e^{-\frac{\xi}{2}}
+    L^{l+\frac{1}{2}}_{n}(\xi) \left[ \frac{d}{dr} - \frac{\bar{\kappa}}{r}
+    \right] \xi^{\frac{\bar{l}}{2}}e^{-\frac{\xi}{2}} 
+    L^{\bar{l}+\frac{1}{2}}_{n'}(\xi)
+\end{align}
+となる。
+$b_0$は調和振動子系の典型的な長さスケールであり、
+その定義は\ref{subsec:3d_HO}を参照してほしい。
+ここで、$\xi=(r/b_0)^2$を用いると
+\begin{align}
+    \frac{d}{dr} = \frac{d\xi}{dr} \frac{d}{d\xi} 
+    = \frac{2r}{b_0^2} \frac{d}{d\xi} 
+    = \frac{2\xi^{\frac{1}{2}}}{b_0} \frac{d}{d\xi}
+\end{align}
+であるから、
+\begin{align}
+\label{eq:deriving_B}
+    B_{kk'} &= b_0^{-4} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} r^2dr \xi^{\frac{l}{2}}e^{-\frac{\xi}{2}}
+    L^{l+\frac{1}{2}}_{k}(\xi) \left[ 2\xi^{\frac{1}{2}}\frac{d}{d\xi} 
+    - \xi^{-\frac{1}{2}}\bar{\kappa} \right] 
+    \xi^{\frac{\bar{l}}{2}}e^{-\frac{\xi}{2}} 
+    L^{\bar{l}+\frac{1}{2}}_{k'}(\xi) \notag \\
+    &= \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{\frac{l}{2}}e^{-\frac{\xi}{2}}
+    L^{l+\frac{1}{2}}_{k}(\xi) \left[ 2\xi\frac{d}{d\xi} - \bar{\kappa}
+    \right]\xi^{\frac{\bar{l}}{2}}e^{-\frac{\xi}{2}} 
+    L^{\bar{l}+\frac{1}{2}}_{k'}(\xi) \notag \\
+    &= \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{\frac{l}{2}+\frac{\bar{l}}{2}}e^{\xi}
+    L^{l+\frac{1}{2}}_{k}(\xi) \left[ \bar{l} - \xi - \bar{\kappa} +
+    2\xi\frac{d}{d\xi} \right] L^{\bar{l}+\frac{1}{2}}_{k'}(\xi)
+\end{align}
+さらに、Laguerre多項式に関して成り立つ公式
+\begin{align}
+    \xi\frac{d}{d\xi} L^{\alpha}_{k}(\xi) = 
+    k L^{\alpha}_{k}(\xi) - (k + \alpha) L^{\alpha}_{k-1}(\xi)
+\end{align}
+を用いると、
+\begin{align}
+    \label{eq:matrix_B}
+    B_{kk'} = \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{\frac{l}{2}+\frac{\bar{l}}{2}}e^{-\xi}
+    L^{l+\frac{1}{2}}_{k}(\xi) \left[ 
+    (2k' + \bar{l} - \bar{\kappa} - \xi) L^{\bar{l}+\frac{1}{2}}_{k'}(\xi)
+    - (2k' + 2\bar{l} + 1) L^{\bar{l}+\frac{1}{2}}_{k'-1}(\xi)
+    \right]
+\end{align}
+という形が得られる。
+この式は、さらに簡単な形に書き換えることができる。
+そこで、$l=j-1/2$のときと$l=j+1/2$のときに場合分けして計算を進める。
+まず、$l=j-1/2$のとき、$\bar{l}=j+1/2$、$\bar{\kappa}=-(j+3/2)$である
+から、
+\begin{align}
+    B_{kk'} = \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{j}e^{-\xi}
+    L^{j}_{k}(\xi) \left[ 
+    2 (k' + j +1) ( L^{j+1}_{k'}(\xi) - L^{j+1}_{k'-1}(\xi))
+    - \xi L^{j+1}_{k'}(\xi)
+    \right]
+\end{align}
+となる。
+ここで、Laguerre多項式に関して成り立つ公式
+\eqref{eq:lag_fom_xderiv},\eqref{eq:lag_fom_alpha}
+を用いると、
+\begin{align}
+    B_{kk'} &= \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{j}e^{-\xi}
+    L^{j}_{k}(\xi) \left[ 
+    2 (k' + j +1) L^{j}_{k'}(\xi)
+    + (k'+1) L^{j}_{k'+1}(\xi)
+    - (k' + j + 1) L^{j}_{k'}(\xi)
+    \right] \notag \\
+    &= \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \left[ (k'+j+1) \frac{\Gamma(k+j+1)}{k!} \delta_{kk'}
+    + (k'+1) \frac{\Gamma(k+j+1)}{k!} \delta_{k,k'+1}
+    \right]
+\end{align}
+となる。
+ただし、最後の等式ではLaguerre多項式の直交性
+\eqref{eq:laguerre_orthog}を用いた。
+規格化定数$N_{kl}$は式\eqref{eq:3d_HO_normalization}で与えられるから、
+結果として、
+\begin{align}
+    B_{kk'} &= \frac{1}{b_0} \left[
+    \sqrt{k + j + 1} \delta_{kk'}
+    + \sqrt{k} \delta_{k,k'+1}
+    \right]
+\end{align}
+が得られる。
+次に、$l=j+1/2$のとき$\bar{l}=j-1/2=\bar{\kappa}=j-1/2$であるから、
+\begin{align}
+    B_{kk'} = \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{j}e^{-\xi}
+    L^{j+1}_{k}(\xi) \left[ 
+    (2k' - \xi) L^{j}_{k'}(\xi)
+    - 2(k' + j) L^{j}_{k'-1}(\xi)
+    \right]
+\end{align}
+となる。
+ここで、公式\eqref{eq:lag_fom_alpha}において$n=k'-1$とすることで、
+\begin{align}
+    B_{kk'} &= \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \int_{0}^{\infty} d\xi \xi^{j}e^{-\xi}
+    L^{j+1}_{k}(\xi) \left[ 
+    - \xi L^{j}_{k'}(\xi)
+    - 2 \xi L^{j+1}_{k'-1}(\xi)
+    \right] \notag \\
+    &= - \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \left[ \int_{0}^{\infty} d\xi \xi^{j}e^{-\xi}
+    L^{j+1}_{k}(\xi) \xi L^{j}_{k'}(\xi)
+    + 2\int_{0}^{\infty} d\xi \xi^{j+1}e^{-\xi}
+    L^{j+1}_{k}(\xi) L^{j+1}_{k'-1}(\xi)
+    \right]
+\end{align}
+と変形できる。
+さらに、公式\eqref{eq:lag_fom_xL}および規格か定数の定義\eqref{eq:}
+を用いると、
+\begin{align}
+    B_{kk'} &= - \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \left[ \int_{0}^{\infty} d\xi \xi^{j}e^{-\xi}
+    ( - (k+1)L^{j}_{k+1}(\xi) + (k + j + 1) L^{j}_{k}(\xi) )
+    L^{j}_{k'}(\xi)
+    + 2 \frac{\Gamma(k+j+2)}{k!} \delta_{k,k'-1}
+    \right] \notag \\
+    &= - \frac{1}{2b_0} N_{kl} N_{k'\bar{l}}
+    \left[ 
+    - (k+1) \frac{\Gamma(k+j+2)}{(k+1)!} \delta_{k,k'-1}
+    + (k + j + 1) \frac{\Gamma(k+j+1)}{k!} \delta_{k,k'}
+    + 2 \frac{\Gamma(k+j+2)}{k!} \delta_{k,k'-1}
+    \right] \notag \\
+    &= - \frac{1}{b_0} ( \sqrt{k'+j+1} \delta_{kk'}
+    + \sqrt{k'} \delta_{k+1,k'} )
+\end{align}
+が得られる。
+
+
+次に、それぞれの密度を計算する。
+スカラー密度およびベクター密度(核子数密度)は
+\begin{align}
+    \sum_{\alpha\alpha'}
+    \bar{\psi}_{\alpha} \psi_{\alpha'}(\bm{x})
+    \rho_{\alpha\alpha'}
+    &= \sum_{nn',qq',ljm}
+    \psi^{(q)\dagger}_{nljm}(\bm{x}) 
+    \left( \begin{array}{cc}
+        1&0\\
+        0&-1
+    \end{array} \right)
+    \psi^{(q')}_{n'ljm}(\bm{x})
+    \rho^{(lj)}_{qq',nn'}
+    \notag \\
+    &= \sum_{nn',qq',ljm}
+    \left[ R_{nl}R_{n'l} \mathcal{Y}^{\dagger}_{ljm} 
+    \mathcal{Y}_{ljm} \rho^{(lj)}_{ff,nn'}
+    - R_{n\bar{l}}R_{n'\bar{l}} \mathcal{Y}^{\dagger}_{\bar{l}jm} 
+    \mathcal{Y}_{\bar{l}jm}
+    \rho^{(lj)}_{gg,nn'}
+    \right] \notag \\
+    &= \sum_{nn',qq',lj} (2j+1) \left[
+    R_{nl}R_{n'l} \rho^{(lj)}_{ff,nn'}
+    - R_{n\bar{l}}R_{n'\bar{l}} \rho^{(lj)}_{gg,nn'}
+    \right] \notag \\
+    &\equiv \rho_{S}(r) \\
+    \sum_{\alpha\alpha'}
+    \psi^{\dagger}_{\alpha} \psi_{\alpha'}(\bm{x})
+    \rho_{\alpha\alpha'}
+    &= \sum_{nn',qq',lj} (2j+1) \left[
+    R_{nl}R_{n'l} \rho^{(lj)}_{ff,nn'}
+    + R_{n\bar{l}}R_{n'\bar{l}} \rho^{(lj)}_{gg,nn'}
+    \right] \notag \\
+    &\equiv \rho_{V}(r)
+\end{align}
+さらに、テンソル密度の$0i$成分もゼロでない値を取ることが知られており、
+\begin{align}
+    \sum_{\alpha\alpha'}
+    \bar{\psi}_{\alpha} \sigma^{0i}
+    \psi_{\alpha'}(\bm{x}) \rho_{\alpha\alpha'}
+    &= \sum_{nn',qq',ljm}
+    \psi^{(q)\dagger}_{nljm}(\bm{x}) 
+    \left( \begin{array}{cc}
+        0&i\sigma_{i}\\
+        -i\sigma_{i}&0
+    \end{array} \right)
+    \psi^{(q')}_{n'ljm}(\bm{x})
+    \rho^{(lj)}_{qq',nn'}
+    \notag \\
+    &= \sum_{nn',ljm}
+    \left[ i R_{nl}R_{n'\bar{l}} \mathcal{Y}^{\dagger}_{ljm} 
+    (i\sigma_{i}) \mathcal{Y}_{\bar{l}jm} \rho^{(lj)}_{fg,nn'}
+    - i R_{n\bar{l}}R_{n'l} \mathcal{Y}^{\dagger}_{\bar{l}jm} 
+    (-i\sigma_{i}) \mathcal{Y}_{ljm}
+    \rho^{(lj)}_{gf,nn'}
+    \right] \notag \\
+    &= -2 \sum_{nn',ljm} (2j+1)
+    R_{nl}R_{n'\bar{l}} \rho^{(lj)}_{fg,nn'}
+    [\bm{e}_r]_i \notag \\
+    &\equiv \left[\bm{j}_T\right]_i
+\end{align}
+となる。
+したがって、1粒子ハミルトニアンの相互作用項は
+\begin{align}
+    \int d^3x \left[\alpha_S \rho_S
+    \bar{\psi}_{\alpha}(\bm{x}) \psi_{\alpha'}(\bm{x})
+    + \alpha_V \rho_V
+    \psi^{\dagger}_{\alpha}(\bm{x}) \psi_{\alpha'}(\bm{x})
+    -2 \alpha_T \left[\bm{j}_T\right]_i 
+    \psi^{\dagger}_{\alpha}(\bm{x}) \gamma_0 \sigma^{0i}
+    \psi_{\alpha'}(\bm{x}) \right]
+\end{align}
+と書ける。
+ただし、アイソベクターチャネルは省略している。
+それぞれのチャネルを計算すると、
+\begin{align}
+    \int d^3x \alpha_S \rho_S
+    \bar{\psi}^{(q)}_{nljm}(\bm{x}) \psi^{(q')}_{n'l'm'}(\bm{x})
+    &= \left\{
+    \begin{array}{ll}
+        \int r^2dr \alpha_S \rho_S
+        R_{nl}R_{n'l} \delta_{ll'} \delta_{jj'} \delta_{mm'}
+        & (q = q' = f) \\
+        -\int r^2dr \alpha_S \rho_S
+        R_{n\bar{l}}R_{n'\bar{l}} \delta_{ll'} \delta_{jj'} \delta_{mm'}
+        & (q = q' = g)
+    \end{array}\right.
+    \\
+    \int d^3x \alpha_V \rho_V
+    \psi^{(q)\dagger}_{nljm}(\bm{x}) \psi^{(q')}_{n'l'm'}(\bm{x})
+    &= \left\{
+    \begin{array}{ll}
+        \int r^2dr \alpha_V \rho_V
+        R_{nl}R_{n'l} \delta_{ll'} \delta_{jj'} \delta_{mm'}
+        & (q = q' = f) \\
+        \int r^2dr \alpha_V \rho_V
+        R_{n\bar{l}}R_{n'\bar{l}} \delta_{ll'} \delta_{jj'} \delta_{mm'}
+        & (q = q' = g)
+    \end{array}\right. \\
+    \int d^3x \alpha_T \left[\bm{j}_T\right]_i 
+    \psi^{\dagger}_{\alpha}(\bm{x}) \gamma_0 \sigma^{0i}
+    \psi_{\alpha'}(\bm{x}) 
+    &= \int d^3x \alpha_T j_T \psi^{\dagger}_{\alpha}(\bm{x}) 
+    \bm{e}_r \cdot \left(
+    \begin{array}{cc}
+        0&i\bm{\sigma}\\
+        -i\bm{\sigma}&0
+    \end{array} \right)
+    \psi_{\alpha'}(\bm{x}) \notag \\
+    &= \left\{
+    \begin{array}{ll}
+        - \int r^2dr \alpha_T j_T R_{nl}R_{n'\bar{l}}
+        \delta_{ll'} \delta_{jj'} \delta_{mm'} 
+        & (q = f, ~~ q' = g) \\
+        - \int r^2dr \alpha_T j_T R_{n\bar{l}}R_{n'l}
+        \delta_{ll'} \delta_{jj'} \delta_{mm'} 
+        & (q = g, ~~ q' = f)
+    \end{array} \right.
+\end{align}
+となる。
+以上より、1粒子ハミルトニアン$h$は次のように表せる。
+\begin{align}
+    h^{(lj)} = \left(
+    \begin{array}{cc}
+        A & B + D \\
+        B^{T} + D^{T} & C
+    \end{array}\right)
+\end{align}
+ただし、行列$A,C,D$を
+\begin{align}
+    A_{nn'} &= \int_{0}^{\infty} r^2dr R_{nl}(r)R_{n'l}(r)
+    \left[M^*(r)+V_V(r)\right] \\
+    C_{nn'} &= \int_{0}^{\infty} r^2dr R_{n\bar{l}}R_{n'\bar{l}}
+    \left[-M^*(r)+V_V(r)\right] \\
+    D_{nn'} &= - \int_{0}^{\infty} r^2dr R_{nl}R_{n'\bar{l}} V_T(r)
+\end{align}
+とおいた。
+
+ほんでまあなんやかんやで、
+\begin{align}
+    \label{eq:dirac_1}
+    \left(M^*(r)+V_V(r)\right)F_{nlj}(r) +
+    \left(\frac{d}{dr}-\frac{\bar{\kappa}}{r}+V_T(r)\right)G_{nlj}(r)
+    &=E_{nlj}F_{nlj}(r) \\
+    \label{eq:dirac_2}
+    -\left(\frac{d}{dr}-\frac{\kappa}{r}-V_T(r)\right)F_{nlj}(r)
+    +\left(-M^*(r)+V_V(r)\right)G_{nlj}(r)&=E_{nlj}G_{nlj}(r)
+\end{align}
+ここからさらに、$F,G$をLaguerre多項式で展開する。
+\begin{align}
+    F_{nlj}(r) &= \sum_{k} f_{k}^{nj} R_{k}^{l}(\xi)
+    \label{eq:exp_HO_F} \\
+    G_{nlj}(r) &= \sum_{k} g_{k}^{nj} R_{k}^{\bar{l}}(\xi) 
+    \label{eq:exp_HO_G}
+\end{align}
+ここで、
+\begin{align}
+    R_{k}^{l}(\xi) &= b_0^{-\frac{3}{2}} N_{kl} \xi^{\frac{l}{2}}
+    L^{l+\frac{1}{2}}_{k}(\xi) e^{-\frac{\xi}{2}}
+    \label{eq:def_R} \\
+    \xi& = \left(\frac{r}{b_0}\right)^2
+    \label{eq:def_xi} \\
+    N_{kl} &= \sqrt{\frac{2\Gamma(k+1)}{\Gamma(k+l+\frac{3}{2})}}
+\end{align}
+である。このとき、$R_{k}^{l}(\xi)$は次のような直行性を持つ。
+\begin{align}
+    \int_{0}^{\infty} dr r^2 R_{k}^{l}(\xi) R_{k'}^{l}(\xi)
+    &= b_0^{-3} N_{kl} N_{k'l} \int_{0}^{\infty} \frac{b_0}{2} 
+    \xi^{-\frac{1}{2}} d\xi \cdot b_0^2 \xi \cdot \xi^{l} e^{-\xi}
+    L^{l+\frac{1}{2}}_{k}(\xi) L^{l+\frac{1}{2}}_{k'}(\xi)
+    \notag \\
+    &= \frac{1}{2} N_{kl} N_{k'l} \int_{0}^{\infty} d\xi\xi^{l+\frac{1}{2}}
+    e^{-\xi} L^{l+\frac{1}{2}}_{k}(\xi) L^{l+\frac{1}{2}}_{k'}(\xi)
+    \notag \\
+    &= \frac{1}{2} N_{kl} N_{k'l} 
+    \frac{\Gamma(k+l+\frac{3}{2})}{\Gamma(k+1)} \delta_{kk'}
+    \notag \\
+    &= \delta_{kk'}
+\end{align}
+そうすると、式\eqref{eq:dirac_1},\eqref{eq:dirac_2}は
+次のような固有値方程式に書き直せる。
+\begin{align}
+\label{eq:EV_eq_sph}
+    \left(
+    \begin{array}{cc}
+        A & B + D \\
+        B^{\dagger} + D^{\dagger} & C
+    \end{array}
+    \right)\left(
+    \begin{array}{c}
+        f \\
+        g
+    \end{array}
+    \right) = E \left(
+    \begin{array}{c}
+        f \\
+        g
+    \end{array}
+    \right)
+\end{align}
+ただし、ブロック対角成分は
+\begin{align}
+    A_{kk'} &= \int_{0}^{\infty}r^2dr R_{k}^l(\xi)R_{k'}^l(\xi)
+    [M^*(r)+V_V(r)] \\
+    C_{kk'} &= \int_{0}^{\infty}r^2dr R_{k}^{\bar{l}}(\xi)R_{k'}^{\bar{l}}(\xi)
+    [-M^*(r)+V_V(r)]
+\end{align}
+であり、非対角成分は
+\begin{align}
+    B_{kk'} &= \int_{0}^{\infty}r^2dr R_{k}^l(\xi) \left(\frac{d}{dr}
+    - \frac{\bar{\kappa}}{r}\right) R_{k'}^{\bar{l}}(\xi) \\
+    D_{kk'} &= \int_{0}^{\infty}r^2dr R_{k}^l(\xi) R_{k'}^{\bar{l}}(\xi) V_T(r)
+\end{align}
+である。
+
+\subsection{Axially Symmetric Case}
+
+軸対称なので円筒座標系$(r,z,\phi)$を用いる。
+このとき、波動関数は
+\begin{align}
+    \psi_{i,j_z}(\bm{r}) = \frac{1}{\sqrt{2\pi}} \left(
+    \begin{array}{c}
+    f_{i}^{+}(r,z) e^{i\Lambda_{-}\phi} \\
+    f_{i}^{-}(r,z) e^{i\Lambda_{+}\phi} \\
+    ig_{i}^{+}(r,z) e^{i\Lambda_{-}\phi} \\
+    ig_{i}^{-}(r,z) e^{i\Lambda_{+}\phi}
+    \end{array}
+    \right)
+\end{align}
+と展開するのが良い。
+ここで、$\Lambda_{\pm} = j_z \pm \frac{1}{2}$である。
+
+まず、球対称の際に効いていたスカラー密度、ベクトル密度
+およびテンソルの$0i$成分を考えよう。
+スカラー及びベクトル密度は
+\begin{align}
+    \bar{\psi}_{i,j_z} \psi_{i,j_z}
+    &= \frac{1}{2\pi} \left(
+    f^{+2}+f^{-2}-g^{+2}-g^{-2}\right)
+    \notag \\
+    \psi^{\dagger}_{i,j_z} \psi_{i,j_z}
+    &= \frac{1}{2\pi} \left(
+    f^{+2}+f^{-2}+g^{+2}+g^{-2}\right)
+\end{align}
+となる。
+そして、テンソル密度に関しては
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \gamma_0 \sigma^{0i}
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & i\sigma_{i} \\
+        -i\sigma_{i} & 0
+    \end{array}
+    \right) \psi_{i,j_z}
+\end{align}
+となる。
+$i=1,2$のときは
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & i\sigma_{1} \\
+        -i\sigma_{1} & 0
+    \end{array} \right) \psi_{i,j_z}
+    &= - \frac{1}{\pi} \left(
+    f^+g^- + f^-g^+ \right) \cos{
+    \left[(\Lambda_+-\Lambda_-)\phi\right]} \notag \\
+    &= - \frac{1}{\pi} \left(
+    f^+g^- + f^-g^+ \right) \cos{\phi} \\
+    \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & i\sigma_{2} \\
+        -i\sigma_{2} & 0
+    \end{array} \right) \psi_{i,j_z}
+    &= - \frac{1}{\pi} \left(
+    f^+g^- + f^-g^+ \right) \sin{\phi}
+\end{align}
+$i=3$のときは
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & i\sigma_{3} \\
+        -i\sigma_{3} & 0
+    \end{array} \right) \psi_{i,j_z}
+    &= - \frac{1}{\pi} \left(
+    f^+g^+ - f^-g^- \right)
+\end{align}
+となる。
+したがって、
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & i\bm{\sigma} \\
+        -i\bm{\sigma} & 0
+    \end{array}
+    \right) \psi_{i,j_z}
+    &= - \frac{1}{\pi} \left(
+    f^+g^- + f^-g^+ \right)
+    \bm{e}_r 
+    - \frac{1}{\pi} \left(
+    f^+g^+ - f^-g^- \right) \bm{e}_z
+\end{align}
+となる。
+
+系が変形し、時間反転対称性も破れているようなときには、
+これらの他に$PS$や$V,PV$の空間成分、$T$の$ij$成分も考慮する必要がある。
+まず、$PS$密度は
+\begin{align}
+    i\psi^{\dagger}_{i,j_z} \gamma_0 \gamma_5
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & 1 \\
+        -1 & 0
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= - \frac{1}{\pi} \left(
+    f^+g^+ + f^-g^- \right)
+\end{align}
+$V$の空間成分は$i=1,2$のとき、
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \gamma_0 \gamma^1
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & \sigma_{1} \\
+        \sigma_{1} & 0
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= -\frac{1}{\pi} \left(f^+g^--f^-g^+\right) \sin{\phi} 
+    \\
+    \psi^{\dagger}_{i,j_z} \gamma_0 \gamma^2
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & \sigma_{2} \\
+        \sigma_{2} & 0
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= \frac{1}{\pi} \left(f^+g^--f^-g^+\right) \cos{\phi} 
+\end{align}
+$i=3$のとき、
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \gamma_0 \gamma^3
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & \sigma_{3} \\
+        \sigma_{3} & 0
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= 0
+\end{align}
+つまり、$V$の空間成分は
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \gamma_0 \bm{\gamma}
+    \psi_{i,j_z}
+    &= \left(f^+g^--f^-g^+\right) \bm{e}_{\phi}
+\end{align}
+となる。
+次に、$PV$の空間成分は$i=1,2$のとき
+\begin{align}
+    \bar{\psi}_{i,j_z} \gamma^{1} \gamma_5
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        \sigma_{1} & 0 \\
+        0 & \sigma_{1}
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= \frac{1}{2\pi} (f^+f^-+g^+g^-)
+    \left(e^{i(\Lambda_+-\Lambda_-)\phi}
+    + e^{-i(\Lambda_+-\Lambda_-)\phi}\right)
+    \notag \\
+    &= \frac{1}{\pi} (f^+f^-+g^+g^-)
+    \cos\phi \\
+    \bar{\psi}_{i,j_z} \gamma^{2} \gamma_5
+    \psi_{i,j_z}
+    &= \frac{1}{\pi} (f^+f^-+g^+g^-)
+    \sin\phi
+\end{align}
+$i=3$のとき
+\begin{align}
+    \bar{\psi}_{i,j_z} \gamma^{3} \gamma_5
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        \sigma_{3} & 0 \\
+        0 & \sigma_{3}
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= \frac{1}{2\pi} \left(
+    f^{+2} - f^{-2} + g^{+2} - g^{-2}
+    \right)
+\end{align}
+以上より、$PV$の空間成分は
+\begin{align}
+    \bar{\psi}_{i,j_z} \bm{\gamma} \gamma_5
+    \psi_{i,j_z}
+    &= \frac{1}{\pi} (f^+f^-+g^+g^-) \bm{e}_r
+    + \frac{1}{2\pi} \left(
+    f^{+2} - f^{-2} + g^{+2} - g^{-2}
+    \right) \bm{e}_z
+\end{align}
+さらに、テンソル密度の$ij$成分を考える。
+$(i,j)=(1,2)$のときは
+\begin{align}
+    \bar{\psi}_{i,j_z} \sigma^{12}
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        \sigma_{3} & 0 \\
+        0 & -\sigma_{3}
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= \frac{1}{2\pi} \left(
+    f^{+2} - f^{-2} - g^{+2} + g^{-2}
+    \right)
+\end{align}
+$(i,j)=(2,3),(3,1)$のときは、
+\begin{align}
+    \bar{\psi}_{i,j_z} \sigma^{23}
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        \sigma_{1} & 0 \\
+        0 & -\sigma_{1}
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= \frac{1}{\pi} (f^+f^- - g^+g^-)
+    \cos\phi \\
+    \bar{\psi}_{i,j_z} \sigma^{23}
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        \sigma_{2} & 0 \\
+        0 & -\sigma_{2}
+    \end{array}
+    \right) \psi_{i,j_z}
+    \notag \\
+    &= \frac{1}{\pi} (f^+f^- - g^+g^-)
+    \sin\phi
+\end{align}
+
+ここからは、1粒子ハミルトニアンを計算したい。
+運動項は
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \bm{p} \cdot \bm{\alpha}
+    \psi_{i,j_z}
+    &= \psi^{\dagger}_{i,j_z} \left(
+    \begin{array}{cc}
+        0 & -i\nabla \cdot \bm{\sigma} \\
+    -i\nabla \cdot \bm{\sigma} & 0
+    \end{array}
+    \right)
+    \psi_{i,j_z} 
+\end{align}
+ここで、
+\begin{align}
+    \nabla \cdot \bm{\sigma} &= 
+    \left(\cos{\phi}\sigma_{1} + \sin{\phi}\sigma_{2}\right)
+    \frac{\partial}{\partial r} + 
+    \left(-\sin{\phi}\sigma_{1} + \cos{\phi}\sigma_{2}\right)
+    + \sigma_{3} \frac{\partial}{\partial z}
+    \notag \\
+    &= \left(
+    \begin{array}{cc}
+        0 & e^{-i\phi} \\
+        e^{i\phi} & 0
+    \end{array} \right) \frac{\partial}{\partial r}
+    + \left(
+    \begin{array}{cc}
+        0 & -i e^{-i\phi} \\
+        ie^{i\phi} & 0
+    \end{array} \right) \frac{1}{r} \frac{\partial}{\partial \phi}
+    + \left(
+    \begin{array}{cc}
+        1 & 0 \\
+        0 & -1
+    \end{array} \right) \frac{\partial}{\partial z}
+\end{align}
+であるから、
+\begin{align}
+    \psi^{\dagger}_{i,j_z} \bm{p} \cdot \bm{\alpha}
+    \psi_{i,j_z}
+\end{align}
